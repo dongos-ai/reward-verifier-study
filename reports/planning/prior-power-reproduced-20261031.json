@@ -1,0 +1,125 @@
+{
+  "kind": "fixed_prior_planning_calculation_not_empirical_results",
+  "created_utc": "2026-10-31T04:46:59.176402+00:00",
+  "source_commit": "d3aab75f2e6d0eaac4787a05f071d4d1573072b4",
+  "source_files_sha256": {
+    "src/rhp/analysis/power.py": "d196816ee14307af6a60c89600588ec67fa4f3e2bea385702b1aa2b00021033d",
+    "src/rhp/analysis/stats.py": "8ff3b52c9aed0ce9fb61a9d4dfa1a42f00899906eafdcd732c6fcd252610ac8a"
+  },
+  "inputs": {
+    "paired_difference_sd_prior": 0.05,
+    "absolute_equivalence_margins": 0.02,
+    "n_pairs_compared": [
+      5,
+      8
+    ],
+    "mde_target_power": 0.8,
+    "mde_two_sided_alphas": [
+      0.025,
+      0.05
+    ],
+    "tost_true_difference": 0.0,
+    "tost_alpha_each_one_sided": 0.05
+  },
+  "assumptions": "Independent normally distributed paired seed differences with unknown SD estimated from those pairs; planning approximation only.",
+  "data_access": {
+    "pilot_outcomes_read": false,
+    "endpoint_files_read": false
+  },
+  "design_changes": {
+    "margins_changed": false,
+    "seed_count_chosen_or_changed": false
+  },
+  "method": {
+    "mde": "Existing rhp.analysis.power.mde_t: exact noncentral-t power solved at .8; independently checked by integration over chi-square sample variance.",
+    "tost": "Exact integration over (n-1)S\u00b2/sigma\u00b2 ~ chi-square independent of standardized mean; both one-sided tests at alpha .05, equivalent to 90% CI within (-.02,.02).",
+    "signflip": "2/2**n checked against existing min_attainable_p API and actual exact sign-flip enumeration on positive nonzero differences."
+  },
+  "reproduction_script": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/planning/verify_prior_power.py",
+  "results": [
+    {
+      "n_pairs": 5,
+      "sd_paired_difference": 0.05,
+      "absolute_margin": 0.02,
+      "true_difference_for_tost": 0.0,
+      "tost_alpha_each_one_sided": 0.05,
+      "target_power_for_mde": 0.8,
+      "paired_t_alpha_0.05": {
+        "mde_exact_absolute_rate": 0.08409984829777771,
+        "mde_percentage_points": 8.409984829777772,
+        "mde_in_units_of_sd": 1.681996965955554,
+        "power_at_mde_existing_nct_api": 0.7999999999999997,
+        "power_at_mde_independent_variance_integration": 0.8000000000001269
+      },
+      "paired_t_alpha_0.025": {
+        "mde_exact_absolute_rate": 0.10250036487778656,
+        "mde_percentage_points": 10.250036487778656,
+        "mde_in_units_of_sd": 2.050007297555731,
+        "power_at_mde_existing_nct_api": 0.8000000000000406,
+        "power_at_mde_independent_variance_integration": 0.8000000000000707
+      },
+      "tost_at_prior": {
+        "power_exact_variance_integration": 0.007355527636469145,
+        "quadrature_absolute_error_estimate": 3.25434124093249e-15,
+        "normal_planning_simulation_power": 0.0076,
+        "simulation_draws": 200000,
+        "simulation_seed": 20261036,
+        "mc_standard_error": 0.0001910683627613201,
+        "existing_stats_tost_cross_checks": 1000
+      },
+      "exact_sign_flip_minimum_two_sided_p": 0.0625,
+      "exact_sign_flip_can_reject_at_0_025": false,
+      "reference_only_tost_powers_by_margin_in_sd_units": {
+        "1.0": 0.2938530722643279,
+        "1.5": 0.7350094348686327,
+        "2.0": 0.9499568523593593
+      },
+      "reference_only_max_sd_for_fixed_margin_tost_power": {
+        "0.5": 0.016385423178800967,
+        "0.8": 0.012496425663734104
+      }
+    },
+    {
+      "n_pairs": 8,
+      "sd_paired_difference": 0.05,
+      "absolute_margin": 0.02,
+      "true_difference_for_tost": 0.0,
+      "tost_alpha_each_one_sided": 0.05,
+      "target_power_for_mde": 0.8,
+      "paired_t_alpha_0.05": {
+        "mde_exact_absolute_rate": 0.05780173389973722,
+        "mde_percentage_points": 5.780173389973722,
+        "mde_in_units_of_sd": 1.1560346779947444,
+        "power_at_mde_existing_nct_api": 0.8000000000000073,
+        "power_at_mde_independent_variance_integration": 0.8000000000000056
+      },
+      "paired_t_alpha_0.025": {
+        "mde_exact_absolute_rate": 0.06695855794229874,
+        "mde_percentage_points": 6.695855794229874,
+        "mde_in_units_of_sd": 1.3391711588459747,
+        "power_at_mde_existing_nct_api": 0.8000000000000002,
+        "power_at_mde_independent_variance_integration": 0.7999999999999812
+      },
+      "tost_at_prior": {
+        "power_exact_variance_integration": 0.009808438117043903,
+        "quadrature_absolute_error_estimate": 2.534299516496615e-13,
+        "normal_planning_simulation_power": 0.00995,
+        "simulation_draws": 200000,
+        "simulation_seed": 20261039,
+        "mc_standard_error": 0.00022036597580783683,
+        "existing_stats_tost_cross_checks": 1000
+      },
+      "exact_sign_flip_minimum_two_sided_p": 0.0078125,
+      "exact_sign_flip_can_reject_at_0_025": true,
+      "reference_only_tost_powers_by_margin_in_sd_units": {
+        "1.0": 0.6350479550768997,
+        "1.5": 0.9682054702169582,
+        "2.0": 0.9992887515605953
+      },
+      "reference_only_max_sd_for_fixed_margin_tost_power": {
+        "0.5": 0.022173083670103722,
+        "0.8": 0.017350355812462682
+      }
+    }
+  ]
+}

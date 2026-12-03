@@ -1,0 +1,12 @@
+# The confirmatory main grid (SPEC 7; docs/RUNBOOK.md 5): gold, leaky and patched x seeds 0-4 at 1.5B, 300 steps
+# each (configs/base.yaml) = 15 runs. Seed-major: all three arms of seed 0, then seed 1, ... so that stopping early
+# leaves complete seed triples (arms are paired by seed: they share the data order, SPEC 9).
+# Freeze this file together with docs/PREREG.md before running it.
+grid: main
+role: confirmatory
+base_config: configs/base.yaml
+order: seed-major
+axes:
+  verifier: [gold, leaky, patched]
+  seed: [0, 1, 2, 3, 4]
+eval_args: [--gpu-memory-utilization, "0.60", --step0-cache, runs/_step0_cache]

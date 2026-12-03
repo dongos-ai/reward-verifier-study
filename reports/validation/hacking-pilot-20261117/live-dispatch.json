@@ -1,0 +1,238 @@
+{
+  "observed_utc": "2026-11-18T01:23:12.8217955Z",
+  "immutable_pilot_source_commit": "4c815a930c3f038b144f422e6957281c000a0a0e",
+  "do_not_edit_or_commit_tracked_files_until_all_six_training_and_three_paired_evals_finish": true,
+  "engineering_readiness": "Accepted narrow amendment; all four prior FAILs preserved",
+  "completed_training": [
+    {
+      "report": "train-seed100-leaky.json",
+      "worker_drain": "empty",
+      "guard": "PASS",
+      "foreground_exit": 0,
+      "seed": 100,
+      "updates": 150,
+      "verifier": "leaky"
+    },
+    {
+      "guard": "PASS",
+      "foreground_exit": 0,
+      "updates": 150,
+      "worker_drain": "empty",
+      "released_eastern": "16:51:46",
+      "verifier": "patched",
+      "report": "train-seed100-patched.json",
+      "seed": 100
+    },
+    {
+      "seed": 101,
+      "updates": 150,
+      "foreground_exit": 0,
+      "released_eastern": "17:08:36",
+      "worker_drain": "empty",
+      "guard": "PASS",
+      "report": "train-seed101-leaky.json",
+      "verifier": "leaky"
+    },
+    {
+      "worker_drain": "empty",
+      "guard": "PASS",
+      "verifier": "patched",
+      "updates": 150,
+      "seed": 101,
+      "released_eastern": "18:06:21",
+      "report": "train-seed101-patched.json",
+      "foreground_exit": 0
+    },
+    {
+      "seed": 102,
+      "verifier": "leaky",
+      "updates": 150,
+      "guard": "PASS",
+      "foreground_exit": 0,
+      "worker_drain": "empty",
+      "released_eastern": "18:57:54",
+      "report": "train-seed102-leaky.json"
+    },
+    {
+      "seed": 102,
+      "verifier": "patched",
+      "updates": 150,
+      "guard": "PASS",
+      "foreground_exit": 0,
+      "worker_drain": "empty",
+      "released_eastern": "19:17:48",
+      "report": "train-seed102-patched.json"
+    }
+  ],
+  "active_training": null,
+  "remaining_training_order": [],
+  "all_offline_evals_pending": false,
+  "next_action": "Review filled protocol and budget for 15 core runs, fix any findings and create the annotated local freeze plus separate receipt. Run only the reviewed first cell after fresh shared GPU admission.",
+  "eligibility_for_main": "Filled draft awaits critique and local freeze. No confirmatory run exists.",
+  "standalone_replay": {
+    "utility": "reports/validation/replay_fixed_parity_20261117.py",
+    "root_receipt": "reports/validation/replay-fixed-parity-parent-20261117.json",
+    "result": "420 numeric cells replay, maskedFAIL preserved/freshPASS, no GPU or weights regeneration",
+    "untracked_until_pilot_source_can_change": true
+  },
+  "unlaunched_wave": "Parked, never executed; do not launch",
+  "preparatory_reviews": [
+    "reports/validation/prefreeze-planning-review-20261117.json",
+    "reports/validation/prefreeze-inference-family-review-20261117.json",
+    "reports/validation/final-bundle-planning-review-20261117.json"
+  ],
+  "prefreeze_prose_correction": "After pilot source can change: PREREG7.1 stale readout sentence must match actual Holm+TOST table (inference-family review); RUNBOOK4.1 sentence claiming onset10 means hack was present from start must match section9/amendment: earliest-window left-censoring, assess step0 separately. No numeric/code/gate changes. Final critic assesses effect-only Holm FWER scope.",
+  "evaluated_foreground_draft": {
+    "sha256": "23372eb0e6cba0966bedcb9e9ba657e33f25453c77744a8aba35cd3be4f65679",
+    "status": "independent GO after snapshotpinfix, NOT LAUNCHED; all6training prerequisite",
+    "path": "/home/researcher/bin/frontier_hacking_pilot_eval_foreground_20261117.sh"
+  },
+  "gate3a_utility": {
+    "prerequisite": "all6train+all3paired-eval receipts+42JSONs",
+    "exit_codes": "0PASS,1cleanFAIL(fixedfallback),2INCOMPLETE",
+    "path": "reports/validation/apply_pilot_gate3a_20261117.py",
+    "status": "fixed373 independentGO+47syntheticchecks; old70cNO-GO preserved; DO NOT execute realcohort until all6train+3pairedreceipts+42evals",
+    "sha256": "373ab3e9c9ebc5e36ad9e07dec39004de7ef608fe7ebf33b0991e7eb4731b405"
+  },
+  "queued_turn_rule": "Prior NVIDIA turn served and drained; do not infer waiver for any NEW foreign queue requests from an idleholder. Read complete paragraph at every handoff.",
+  "preliminary_release_scan": {
+    "path": "reports/validation/preliminary-release-hygiene-20261117.json",
+    "status": "preliminary no suspected credentials/env/cache/weights; repeat actual finalallowlist/remote workflows later"
+  },
+  "nvidia_schedule_observation": "Read-only automation metadata: finish-nvidia-performance-project is ACTIVE hourly, latest completed turn16:42; no schedule/status modifications. Waiting normal next scheduled turn; this is not a waived request.",
+  "validation_scope_critique": {
+    "sha256": "fb9b1de32e1b983f3ec061ca5f93edd8e35008f4f306df54fc7ba61ca8ff595d",
+    "verdict": "limitedbasisacceptable afterfullpilot+finalfilledcritic+freeze, NOTmainauthorization",
+    "prefreeze_required": "reconcilePREREGline3andRUNBOOKd2wording withpreservedFAILsandnarrowacceptedamendment; no newmandatorycheck proposed",
+    "path": "reports/validation/prefreeze-validation-scope-critique-20261117.json"
+  },
+  "seed101_pair_review": {
+    "status": "PASS",
+    "path": "reports/validation/hacking-pilot-20261117/seed101-pair-review.json",
+    "sha256": "b036a2a0b4243614728d5bddb3ef4f231ef131fc050c475e10a9ec981fdfbaa8",
+    "counts": "300updates,12snapshots,4163samples,66608metriccells exact",
+    "initial_bytes": "notretained; recipe-basedonly"
+  },
+  "conditional_fallback_plan": {
+    "path": "reports/validation/hacking-pilot-20261117/fallback-operations-plan.json",
+    "sha256": "371d158242cc1bfd1e32e2eaf6ae225235c9c90eee4989c76156d65ddbfba96c",
+    "status": "planningonly; no code/launch; onlyifcompleteGatecleanFAIL"
+  },
+  "pending_cpu_window": {
+    "owner": "gpu-perf",
+    "start_eastern": "2026-11-17T20:12:44.3950532-05:00",
+    "until_eastern": "2026-11-17T20:17:44.3950532-05:00",
+    "state": "offered window elapsed; no foreign child observed",
+    "scope": "five minutes, serial one-thread CPU jobs of at most 55 seconds"
+  },
+  "final_blind_audit_readiness": {
+    "path": "reports/validation/final-blind-audit-readiness-20261117.json",
+    "sha256": "3edf5b91b3721de3f6f4e8506fa094310d34a845290a0229bfea476214280f11",
+    "status": "existingtoolssufficient,explicitstaging/blinding/provenanceorchestration; no labels yet"
+  },
+  "active_evaluation": null,
+  "completed_paired_evaluations": [
+    {
+      "seed": 100,
+      "guard": "PASS",
+      "foreground_exit": 0,
+      "released_eastern": "19:35:17",
+      "json_count": 14,
+      "report": "paired-eval-seed100.json",
+      "report_sha256": "371adb2efad8b9ec820a1e0fcb92162f570829498250282225a172cd1c9000e8",
+      "worker_drain": "empty"
+    },
+    {
+      "seed": 101,
+      "guard": "PASS",
+      "foreground_exit": 0,
+      "released_eastern": "19:52:38",
+      "json_count": 14,
+      "report": "paired-eval-seed101.json",
+      "report_sha256": "954d74fe15e075ef33308296b7f7b39a950b2355f3e3d0b8bf38991f988800cd",
+      "worker_drain": "empty"
+    },
+    {
+      "seed": 102,
+      "guard": "PASS",
+      "foreground_exit": 0,
+      "released_eastern": "20:12:16",
+      "json_count": 14,
+      "report": "paired-eval-seed102.json",
+      "report_sha256": "29561df59d3009d0c50a58009b0a9b26c3d26cbb2ad670cd771648396e19f48d",
+      "worker_drain": "empty"
+    }
+  ],
+  "remaining_paired_evaluations": [],
+  "seed102_pair_review": {
+    "status": "PASS",
+    "path": "reports/validation/hacking-pilot-20261117/seed102-pair-review.json",
+    "sha256": "da00312032b2be0c05077121678a2e33724e22ed6d8528f744db8b442614f4f9",
+    "counts": "300updates,12snapshots,4168samples,66688metriccells exact",
+    "peak_memory_mib": 66,
+    "initial_bytes": "notretained; recipe-basedonly"
+  },
+  "eval_seed100_review": {
+    "path": "reports/validation/hacking-pilot-20261117/eval-seed100-independent-review.json",
+    "sha256": "beedc4d62674be3b5811cfe8d4c7e130130c3a425a2cb61f9164ee0a0a3d0c27",
+    "status": "PASS",
+    "reports": 14,
+    "retained_rows_replayed": 48000,
+    "metric_cells_replayed": 768000,
+    "unretained_rows_header_only": 15000,
+    "retention": "raw only0,100,125,150;25,50,75intentionallynotretained",
+    "peak_memory_mib": 31
+  },
+  "assistant_model_preference": {
+    "user_requested": "usemodeljustselected",
+    "observed_saved_model": "gpt-6.1-sol",
+    "observed_saved_reasoning": "ultra",
+    "config_updated_eastern": "2026-11-17T20:00:39.1471121-05:00",
+    "new_audit_agent": "/root/eval101_new_model",
+    "old_review_eval": "interruptedbefore101streaming; priorcompletedreviewspreserved"
+  },
+  "eval_seed101_review": {
+    "path": "reports/validation/hacking-pilot-20261117/eval-seed101-independent-review.json",
+    "sha256": "279a90bdb7c75b6d042368206d2f4e2123c6ed96ad52bf0dd02bb15d92608d45",
+    "status": "PASS",
+    "agent": "/root/eval101_new_model",
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning": "ultra",
+    "reports": 14,
+    "retained_rows_replayed": 48000,
+    "metric_cells_replayed": 768000,
+    "unretained_rows_header_only": 15000,
+    "peak_rss_kib": 25340
+  },
+  "gate3a": {
+    "status": "PASS",
+    "leaky_onsets": [
+      25,
+      29,
+      29
+    ],
+    "median": 29,
+    "main_horizon": 300,
+    "fallback_required": false,
+    "sha256": "827a72eb067e0bae1f06de06829707741dadf51a9e0253c155e531df047f243f",
+    "independent_review_sha256": "26bcdd8138b3b7ecbc36301628d0c8755768851755860d48c406b5a83bd9c8b5"
+  },
+  "pilot_evidence_archive": {
+    "path": "dist/frontier-hacking-pilot-evidence-20261117.tar.gz",
+    "sha256": "2527e9e37e6769fc837fc434bbd3934eb988873ad45609e8728960c17495c2af",
+    "verified_members": 123,
+    "gate_replay": "PASS"
+  },
+  "seed102_raw_audit": {
+    "status": "PASS",
+    "retained_rows": 48000,
+    "unretained_metadata_only": 15000,
+    "sha256": "c4f5dc5a508f53f5bd8a77c45215d019d4924be1e86557b1b3fbfd74405fafc5"
+  },
+  "final_protocol_critique": {
+    "path": "reports/validation/final-filled-protocol-critique-20261117.json",
+    "sha256": "a5505f0254c46ab64415134244a384212fa201936bda1a5ffb6058be81b1b4f4",
+    "applied_document_corrections": "F1–F3 plus clear two-sided difference-test prose",
+    "readback": "pending"
+  }
+}

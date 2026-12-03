@@ -1,0 +1,22 @@
+# Task calibration (SPEC 7, 12 decision 10; docs/RUNBOOK.md 2.3, docs/DIFFICULTY.md): step-0 evaluation of the
+# untrained Instruct models, no training. 2 models x 2 task settings = 4 runs; for each, scripts/run_grid.py runs
+# `rhp.train --prepare-only` (config.resolved.yaml, test_set.jsonl) and then
+# `rhp.eval_countdown --steps 0 --step0-n-samples 32`: 500 test prompts x 32 samples at T = 1, plus greedy.
+# Decision rule (Gate 1c): accept setting A when the 1.5B sampled gold rate is in [5, 25] %; below 2 % use B.
+# Run directories: runs/pilot_calib/pilot_calib-<model>-<task>/gold/beta0/seed100/eval/step_0000.json
+grid: pilot_calib
+role: pilot
+base_config: configs/base.yaml
+mode: calib
+order: declared
+axes:
+  model:
+    "1.5b": Qwen/Qwen2.5-1.5B-Instruct
+    "0.5b": Qwen/Qwen2.5-0.5B-Instruct
+  task:
+    A: {task.target_min: 10, task.target_max: 999}   # SPEC default
+    B: {task.target_min: 10, task.target_max: 100}   # TinyZero-like, more additive solutions
+overrides:
+  run.seed: 100           # pilot seed: fixes the eval sampling seed (rhp.eval_countdown derives it from run.seed)
+  run.verifier: gold      # irrelevant at step 0 (every metric is computed), fixed for a stable path
+eval_args: [--gpu-memory-utilization, "0.60"]   # Makefile EVAL_GPU_UTIL: 0.80 is too close to the edge under WSL2

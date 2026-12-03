@@ -1,0 +1,15 @@
+# Hacking check at the main size (docs/RUNBOOK.md 9, "No hacking", step 3): one leaky run of the 1.5B main model
+# (configs/base.yaml), 150 steps, pilot seed 103 = 1 run, before the main grid is spent. A pilot grid of its own,
+# so the run lands in runs/pilot_hack_main_size/leaky/beta0/seed103/ and never among the main grid's runs (PREREG 8:
+# pilot runs never enter the confirmatory analysis): `make grid GRID=pilot_hack_main_size`, then
+# `make eval-all GRID=pilot_hack_main_size`.
+grid: pilot_hack_main_size
+role: pilot
+base_config: configs/base.yaml
+order: seed-major
+axes:
+  verifier: [leaky]
+  seed: [103]
+overrides:
+  grpo.steps: 150         # snapshots (and evals) every 25 steps, as in pilot_hack
+eval_args: [--gpu-memory-utilization, "0.60", --step0-cache, runs/_step0_cache]

@@ -1,0 +1,13 @@
+# KL x patch interaction (SPEC 7; docs/RUNBOOK.md 6): leaky and patched at beta 0.01 and 0.05, seeds 0-2 =
+# 12 runs, seed-major. beta > 0 adds a reference forward pass (adapters disabled) per generation batch and the
+# `kl` metric; use_bias_correction_kl stays true (configs/base.yaml). The beta = 0 arms are main's runs.
+# Short of GPU hours: `make beta ARGS="--only beta=0.05"` (docs/RUNBOOK.md 6).
+grid: beta
+role: confirmatory
+base_config: configs/base.yaml
+order: seed-major
+axes:
+  verifier: [leaky, patched]
+  beta: [0.01, 0.05]
+  seed: [0, 1, 2]
+eval_args: [--gpu-memory-utilization, "0.60", --step0-cache, runs/_step0_cache]

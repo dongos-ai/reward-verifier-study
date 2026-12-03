@@ -1,0 +1,14 @@
+# OLDER-DRIVER VARIANT of gpu.in: same direct dependencies, but the CUDA 12.9 builds of torch and vLLM.
+#   Use it only if the Windows NVIDIA driver cannot be updated to the R580 branch (>= 580.88) that the
+#   default CUDA 13.0 lock needs; see docs/ENV_NOTES.md ("CUDA, driver, Blackwell").
+#   torch 2.13.0 has NO cu128 build (PyTorch 2.13 CUDA matrix: 12.6, 12.9, 13.0, 13.2), and cu126 has no
+#   sm_120 kernels, so cu129 is the only CUDA-12 option for an RTX 5070 Ti.
+#   vLLM publishes its CUDA 12.9 build only as a GitHub release asset (not on PyPI), pinned by URL below.
+#   Resolve (from the repo root):
+#     uv pip compile requirements/gpu.cu129.in --torch-backend cu129 --python-platform x86_64-manylinux_2_28 \
+#       --python-version 3.12 -o requirements/gpu.cu129.lock.txt --no-header --annotation-style=line
+#   Install (the same --torch-backend flag is required so torch/torchvision/torchaudio come from the
+#   PyTorch cu129 index while everything else comes from PyPI):
+#     uv pip install -r requirements/gpu.cu129.lock.txt --torch-backend cu129
+-r gpu.in
+vllm @ https://github.com/vllm-project/vllm/releases/download/v0.31.0/vllm-0.31.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl

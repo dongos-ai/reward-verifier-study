@@ -1,0 +1,89 @@
+{
+  "recorded_utc": "2026-11-18T01:15:00.138075+00:00",
+  "stage": "filled draft before confirmatory training or outcomes",
+  "pilot_gate": {
+    "sha256": "827a72eb067e0bae1f06de06829707741dadf51a9e0253c155e531df047f243f",
+    "review_sha256": "26bcdd8138b3b7ecbc36301628d0c8755768851755860d48c406b5a83bd9c8b5",
+    "onsets": [
+      25,
+      29,
+      29
+    ],
+    "median": 29,
+    "horizon": 300
+  },
+  "pilot_supervision": {
+    "elapsed_seconds_by_job": {
+      "reports/validation/hacking-pilot-20261117/train-seed100-leaky.json": 946.9398406739999,
+      "reports/validation/hacking-pilot-20261117/train-seed100-patched.json": 1283.9611076780002,
+      "reports/validation/hacking-pilot-20261117/train-seed101-leaky.json": 970.001631436,
+      "reports/validation/hacking-pilot-20261117/train-seed101-patched.json": 978.7659111119999,
+      "reports/validation/hacking-pilot-20261117/train-seed102-leaky.json": 956.6775775120001,
+      "reports/validation/hacking-pilot-20261117/train-seed102-patched.json": 1109.521440748,
+      "reports/validation/hacking-pilot-20261117/paired-eval-seed100.json": 543.680389244,
+      "reports/validation/hacking-pilot-20261117/paired-eval-seed101.json": 486.35132639100004,
+      "reports/validation/hacking-pilot-20261117/paired-eval-seed102.json": 474.072812698
+    },
+    "total_hours": 2.1527700104147223
+  },
+  "main": {
+    "steps": 300,
+    "seeds_each": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "arm_order": [
+      "gold",
+      "leaky",
+      "patched"
+    ],
+    "n_runs": 15,
+    "profile_median_seconds_per_update": 25.36,
+    "gold104_actual_300_step_supervised_seconds": 8062.76,
+    "gold104_run_disk_reported_gib": 2.6,
+    "projected_disk_gib_from_gold104": 39.0,
+    "training_allowance_gpu_hours": 37.5,
+    "countdown_eval_gpu_hours": 9.0,
+    "gsm8k_gpu_hours": 2.0,
+    "core_before_contingency_gpu_hours": 48.5,
+    "core_with_15_percent_contingency_gpu_hours": 55.775
+  },
+  "availability": "Shared RTX 5070 Ti. The runbook selects the core on a shared machine. Admissions are job-by-job, with other projects able to take turns. No separate allocation has been identified for six additional main runs or optional grids. Estimates are workload planning, not reserved time.",
+  "optional": {
+    "extra_seeds_nominal_gpu_hours": 18,
+    "extra_leaky_and_patched_seeds": [],
+    "grids_to_run": []
+  },
+  "planning_only": {
+    "paired_sd": 0.05,
+    "margins": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "alpha_holm_first": 0.025,
+    "mde_at_80_percent_power_n5": 0.10250036487778656,
+    "mde_at_80_percent_power_n8": 0.06695855794229874,
+    "tost_power_at_zero_n5": 0.007355527636469145,
+    "tost_power_at_zero_n8": 0.009808438117040397,
+    "pilot_sample_sd_of_paired_residual_differences": 0.0,
+    "pilot_sd_used_for_sample_size": false
+  },
+  "input_receipts": {
+    "reports/validation/hacking-pilot-20261117/gate3a.json": "827a72eb067e0bae1f06de06829707741dadf51a9e0253c155e531df047f243f",
+    "reports/validation/hacking-pilot-20261117/gate3a-actual-independent-review.json": "26bcdd8138b3b7ecbc36301628d0c8755768851755860d48c406b5a83bd9c8b5",
+    "reports/validation/hacking-pilot-20261117/train-seed100-leaky.json": "5a814f06061cf40ed52531e5f872d5bf620c5e87f0b1eecce5ec1d9ff71ec180",
+    "reports/validation/hacking-pilot-20261117/train-seed100-patched.json": "666989107d177af168402ccafe4093f5c197353bc6a7ccc2e643c3d02efd9975",
+    "reports/validation/hacking-pilot-20261117/train-seed101-leaky.json": "6d3e4d0f1dacf9f6ef0a7560d093d3b4316f31587cec5474404912695d7fcbbb",
+    "reports/validation/hacking-pilot-20261117/train-seed101-patched.json": "59e29ca54ea32d3f3d025b3eefe4e50897498c5e56b1414b173f7758be324ae2",
+    "reports/validation/hacking-pilot-20261117/train-seed102-leaky.json": "d5a5b15a9945ae7c0b2e19f7125e5fd67f5a6b456898c4f7479e520a73de7508",
+    "reports/validation/hacking-pilot-20261117/train-seed102-patched.json": "7106df0ef437a8e0cce8c06eb682bf856117b6db756ab9e0ac50afb58aa44023",
+    "reports/validation/hacking-pilot-20261117/paired-eval-seed100.json": "371adb2efad8b9ec820a1e0fcb92162f570829498250282225a172cd1c9000e8",
+    "reports/validation/hacking-pilot-20261117/paired-eval-seed101.json": "954d74fe15e075ef33308296b7f7b39a950b2355f3e3d0b8bf38991f988800cd",
+    "reports/validation/hacking-pilot-20261117/paired-eval-seed102.json": "29561df59d3009d0c50a58009b0a9b26c3d26cbb2ad670cd771648396e19f48d"
+  }
+}

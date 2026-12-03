@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "review_kind": "Final short readback and disposition of corrected filled protocol",
+  "reviewer": "/root/filled_protocol_critique",
+  "reviewer_type": "AI; no independent human validation claimed",
+  "status": "GO_FOR_LOCAL_FREEZE",
+  "source_branch": "finish/frontier-20261030",
+  "source_head_observed": "4c815a930c3f038b144f422e6957281c000a0a0e",
+  "verdict": {
+    "go_for_local_freeze": true,
+    "no_unresolved_material_protocol_discrepancy": true,
+    "go_for_main_before_freeze_receipt": false,
+    "exact_accepted_scope": "15 runs, gold/leaky/patched x seeds 0–4, Task A, pinned 1.5B model, 300 updates, beta 0; no extra seeds or optional grids.",
+    "new_gates_permissions_or_experiments_required": false
+  },
+  "dispositions": [
+    {
+      "id": "F1",
+      "status": "RESOLVED",
+      "evidence": [
+        "docs/PREREG.md:3-9",
+        "docs/BASELINES.md:506-510,849-858",
+        "docs/RUNBOOK.md:167-179",
+        "docs/DECISIONS.md:223",
+        "docs/CONTINUATION.md:17-38"
+      ],
+      "assessment": "Corrected documents explicitly accept the limited combined engineering basis for collecting and interpreting this pinned local main study, prospectively supersede the earlier stop and reconcile the generic trained-snapshot wording with the original engineering check and accepted amendment. All original failures and text warnings remain. No per-final-adapter parity campaign or native crosscheck requirement was added."
+    },
+    {
+      "id": "F2",
+      "status": "RESOLVED",
+      "evidence": [
+        "docs/PREREG.md:402-406",
+        "docs/DECISIONS.md:224"
+      ],
+      "assessment": "False almost-never-rewarded premise removed. Completed pilot's zero residual differences and substantial honest reward are correctly separated. Prior SD 0.05, margins, power calculations and five-seed budget choice remain unchanged."
+    },
+    {
+      "id": "F3",
+      "status": "RESOLVED",
+      "evidence": [
+        "docs/PREREG.md:323-333",
+        "docs/RUNBOOK.md:480-513",
+        "docs/DECISIONS.md:225"
+      ],
+      "assessment": "Two isolated reviewers receive the same 200 final sampled blind rows. Both complete original outputs/hashes precede scoring or unblinding; both separate original diagnostics and disagreements are retained. Either below-threshold original or any other_hack invokes existing interpretation review. Adjudicated output cannot replace originals. Exact provenance and zero independent human labels are explicit."
+    }
+  ],
+  "readback_notes": [
+    "All difference tests are two-sided now accurately distinguishes difference tests from TOST.",
+    "PREREG section 10 identifies completed critique with document corrections; tag identity/hash fields correctly remain blank until the separate receipt.",
+    "Both exact configs remain byte-identical to the original reviewed draft. The three inference implementation files remain identical to the prior reviewed versions.",
+    "Current dispatch correctly calls for local tag/hash/receipt verification before any main admission. Historical stop entries are marked historical or reconciled by the dated main-specific amendment.",
+    "runs/main remains absent. No main scientific outcomes or final audit labels were inspected."
+  ],
+  "binding_remaining_execution_conditions": [
+    "Make the already required reviewed freeze commit and single annotated prereg-v1 tag, then record actual tag object, peeled commit, UTC and tagged-blob SHA256 in the separate receipt commit.",
+    "Verify the receipt-only diff and experiment/analysis/config source against the frozen commit before first main training. Current shared-resource admission remains necessary for every job.",
+    "Use the existing frozen final Countdown, full final-adapter GSM8K, blind AI audit, integrity, rerun/missingness and frozen analysis rules. This disposition does not claim any later empirical deliverable completed.",
+    "Retain original generated-completion and answer-token FAILs, GSM8K text WARNs, limited frame/adapter coverage, local-only timing and AI-only review disclosures. Public timestamp remains not obtained."
+  ],
+  "activity_boundary": {
+    "tracked_edits": false,
+    "GPU_or_model_work": false,
+    "installs": false,
+    "git_commands_or_mutations": false,
+    "project_tests_or_imports": false,
+    "only_write": "reports/validation/final-filled-protocol-disposition-20261117.json",
+    "method": "Short readback of actual corrected clauses and file hashes only; no new speculative conditions."
+  },
+  "recorded_utc": "2026-11-18T01:23:46.4154762Z",
+  "reviewed_corrected_files_sha256": [
+    {
+      "path": "docs/PREREG.md",
+      "sha256": "b8f8c578c59ddc76647d05b7acf4cb71a126e919f3ee3c4ea1a49f664618177d",
+      "bytes": 43124
+    },
+    {
+      "path": "docs/BASELINES.md",
+      "sha256": "4439f0416946ae2518d009fb7a6fd4dd5ed785ade5bfd2ebfd0c477af0312bee",
+      "bytes": 81985
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "sha256": "f216debb1c875fb0e508389fbe67813a476fb76268c31f705334cd5d6db45c8a",
+      "bytes": 51081
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "2666d20c0c21506c8b2adc048cff31dc11b23ebfed20ad6b7e715dade142bfa2",
+      "bytes": 29804
+    },
+    {
+      "path": "docs/CONTINUATION.md",
+      "sha256": "ec7ff7ec7be56591a3ac2b2afae90ff4d5cc7d7b5ba39d1f7054e5acfefbc79d",
+      "bytes": 49034
+    },
+    {
+      "path": "configs/base.yaml",
+      "sha256": "5be632f84cffe8b1cf0a93d1a1d8fa72dcd2f0bd1211381500cf27ece1a5db23",
+      "bytes": 6378
+    },
+    {
+      "path": "configs/grids/main.yaml",
+      "sha256": "2eb67ef34c159f1cfc03ebaefd9ebbea705a325da70787bb4ccca95b8baaa273",
+      "bytes": 613
+    },
+    {
+      "path": "src/rhp/analysis/report.py",
+      "sha256": "c25ba1cca900c3c50937db486f5e2320a07bc921e83e92e260f17d246716b8c2",
+      "bytes": 121921
+    },
+    {
+      "path": "src/rhp/analysis/endpoints.py",
+      "sha256": "1d82dbbb1d13f1c2775397236251fbe5d01775c20ac4220948072d9e72685fb4",
+      "bytes": 48470
+    },
+    {
+      "path": "src/rhp/analysis/stats.py",
+      "sha256": "8ff3b52c9aed0ce9fb61a9d4dfa1a42f00899906eafdcd732c6fcd252610ac8a",
+      "bytes": 36107
+    },
+    {
+      "path": "reports/validation/final-filled-protocol-critique-20261117.json",
+      "sha256": "a5505f0254c46ab64415134244a384212fa201936bda1a5ffb6058be81b1b4f4",
+      "bytes": 20600
+    }
+  ]
+}

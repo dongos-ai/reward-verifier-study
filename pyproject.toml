@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhp"
+version = "0.1.0"
+description = "Reward-hack patching in GRPO with verifiable rewards (Countdown): does patching one exploit move the hack?"
+readme = "README.md"
+requires-python = ">=3.11"
+# Heavy dependencies (torch, vllm, trl, ...) are pinned in requirements/*.txt, see docs/ENV_NOTES.md.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "torch: needs torch/transformers/trl/peft (skipped automatically when they are not importable)",
+    "gpu: needs a CUDA GPU (skipped automatically when none is available)",
+    "slow: takes more than about 30 s on a laptop CPU",
+]

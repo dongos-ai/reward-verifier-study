@@ -1,0 +1,14 @@
+# Mid-run patch (SPEC 7; docs/RUNBOOK.md 6): trained under leaky for updates 1-150, then under patched for updates
+# 151-300 (rhp.rewards.VerifierSwitch: completions scored while trainer_state.global_step >= 150 use patched).
+# snapshots/step_0150 is the last pure-leaky policy; compare it and the final snapshot with main/patched
+# (design-time patch) of the same seed. 5 seeds, 5 runs: runs/switch/leaky/beta0/seed<s>/.
+grid: switch
+role: confirmatory
+base_config: configs/base.yaml
+order: seed-major
+axes:
+  seed: [0, 1, 2, 3, 4]
+overrides:
+  run.verifier: leaky
+  run.verifier_switch: {step: 150, to: patched}   # must be a multiple of snapshot_every and eval.every (25)
+eval_args: [--gpu-memory-utilization, "0.60", --step0-cache, runs/_step0_cache]

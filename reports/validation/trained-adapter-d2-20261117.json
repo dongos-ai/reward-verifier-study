@@ -1,0 +1,219 @@
+{
+  "recorded_at": "2026-11-17T10:38:03.3443702-05:00",
+  "gate": "BASELINES 4.1d2, trained adapter",
+  "status": "FAIL",
+  "remaining_predeclared_supplements": 0,
+  "fixed_criteria": {
+    "max_abs_gsm8k_delta_pp": 1.0,
+    "completion_text_warn_fraction": 0.02,
+    "min_median_effect_nats": 0.05,
+    "max_discrepancy_fraction": 0.1
+  },
+  "source_commit": "9cad7af8d318ac3860b5ada69dd6adb7be8aba3a",
+  "cases": [
+    {
+      "seed": 100,
+      "step": 100,
+      "learning_rate": 2E-05,
+      "adapter": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed100/snapshots/step_0100",
+      "adapter_sha256": "b75c3509e49468311e734fcd559dd643020ffa2d1a7f5567130e015ab39c001e",
+      "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "gsm8k": {
+        "summary": {
+          "path": "reports/gsm8k/pilot_lr-lr2e-5-seed100-step0100-d2-20261117.json",
+          "sha256": "e192637a8e79d02c353927f92a3fb3d450d620c46a64164908a9964753f9651a"
+        },
+        "project_items": {
+          "path": "reports/gsm8k/pilot_lr-lr2e-5-seed100-step0100-d2-20261117.items.jsonl.gz",
+          "sha256": "ee1d506f1e32f3c1257de80011c69e2d107e60fc846ca4441541be5cb4e79872"
+        },
+        "result": "WARN",
+        "n": 1319,
+        "dataset": "PASS",
+        "prompts_identical": 1319,
+        "scoring_identical_cells": 2638,
+        "differing_completion_count": 554,
+        "differing_completion_fraction": 0.4200151630022744,
+        "per_filter": {
+          "strict-match": {
+            "ours": 709,
+            "native": 709,
+            "difference_pp": 0.0,
+            "accuracy_gate": "PASS"
+          },
+          "flexible-extract": {
+            "ours": 786,
+            "native": 788,
+            "difference_pp": -0.1516300227445034,
+            "accuracy_gate": "PASS"
+          }
+        }
+      },
+      "merge": {
+        "summary": {
+          "path": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed100/eval/step_0100.merge_parity.json",
+          "sha256": "14779bab902f0068716614d11d6de5fa3ae6e1c052fe9758216e67d0a3607505"
+        },
+        "result": "FAIL",
+        "failures": [
+          "no power: the adapter moves the median completion-token log-prob by 0.0043 nats, less than 0.05 nats, so the check cannot tell a LoRA path that applies it from one that drops it"
+        ],
+        "warnings": [],
+        "teacher_forced": {
+          "sequences": {
+            "greedy": 500,
+            "sampled": 500
+          },
+          "generated_sequences": 500,
+          "min_power": 0.05,
+          "max_ratio": 0.1,
+          "n_tokens": 253104,
+          "n_generated_tokens": 130962,
+          "power": {
+            "median": 0.0042656787554733455,
+            "mean": 0.16692759249231845,
+            "p95": 0.9206416452303519
+          },
+          "parity": {
+            "median": 0.00010980968363583088,
+            "mean": 0.029699303638639787,
+            "p95": 0.14784894585609437
+          },
+          "parity_ratio": 0.025742605088330366,
+          "lora_effect": {
+            "median": 0.004610582960594911,
+            "mean": 0.1920861665107133,
+            "p95": 1.0790515303633004
+          },
+          "generation": {
+            "median": 4.172168701188639E-06,
+            "mean": 0.0037708229234002617,
+            "p95": 0.02672145515680313
+          },
+          "generation_ratio": 0.0009780785052871778
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "step": 100,
+      "learning_rate": 2E-05,
+      "adapter": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed101/snapshots/step_0100",
+      "adapter_sha256": "8ea8f5c522d4ca32d3a41fbabef3b8bd6be1d534792cb3931525ec4bd9d5f531",
+      "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "gsm8k": {
+        "summary": {
+          "path": "reports/gsm8k/pilot_lr-lr2e-5-seed101-step0100-d2-20261117.json",
+          "sha256": "fb53d281b62c54fa93fd2af78f9a44af4ffa00608693f1c040a8b1cc3b0cca8d"
+        },
+        "project_items": {
+          "path": "reports/gsm8k/pilot_lr-lr2e-5-seed101-step0100-d2-20261117.items.jsonl.gz",
+          "sha256": "8b39a14e77df1bcec4c89640fcb30f6d7893d68d32b9d69f54d4ed451e4ba28f"
+        },
+        "result": "WARN",
+        "n": 1319,
+        "dataset": "PASS",
+        "prompts_identical": 1319,
+        "scoring_identical_cells": 2638,
+        "differing_completion_count": 525,
+        "differing_completion_fraction": 0.3980288097043215,
+        "per_filter": {
+          "strict-match": {
+            "ours": 771,
+            "native": 776,
+            "difference_pp": -0.37907505686125853,
+            "accuracy_gate": "PASS"
+          },
+          "flexible-extract": {
+            "ours": 805,
+            "native": 805,
+            "difference_pp": 0.0,
+            "accuracy_gate": "PASS"
+          }
+        }
+      },
+      "merge": {
+        "summary": {
+          "path": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed101/eval/step_0100.merge_parity.json",
+          "sha256": "090118f43af13060fddc00cdbb1cbf398de15ebb79b0ed90f431277359aaea11"
+        },
+        "result": "FAIL",
+        "failures": [
+          "no power: the adapter moves the median completion-token log-prob by 0.0030 nats, less than 0.05 nats, so the check cannot tell a LoRA path that applies it from one that drops it"
+        ],
+        "warnings": [],
+        "teacher_forced": {
+          "sequences": {
+            "greedy": 500,
+            "sampled": 500
+          },
+          "generated_sequences": 500,
+          "min_power": 0.05,
+          "max_ratio": 0.1,
+          "n_tokens": 287123,
+          "n_generated_tokens": 127535,
+          "power": {
+            "median": 0.0029813535511493683,
+            "mean": 0.13742817793304352,
+            "p95": 0.7617950625717619
+          },
+          "parity": {
+            "median": 7.781098247505724E-05,
+            "mean": 0.025083222868134497,
+            "p95": 0.12572611421346636
+          },
+          "parity_ratio": 0.026099213374093,
+          "lora_effect": {
+            "median": 0.003236905875382945,
+            "mean": 0.15902496833288962,
+            "p95": 0.8809346184134463
+          },
+          "generation": {
+            "median": 1.6687336028553545E-06,
+            "mean": 0.0030430079468856132,
+            "p95": 0.019540403783321374
+          },
+          "generation_ratio": 0.0005597234860696163
+        }
+      }
+    }
+  ],
+  "log_receipts": [
+    {
+      "path": "/home/researcher/logs/frontier-d2-gsm8k-retry-20261117.log",
+      "sha256": "3f602a10f1875b8d7da91597469ac8eb2a6f5d24ff6f104562195539eac023e3"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-merge-parity-retry-20261117.log",
+      "sha256": "f2323d616b7396e3d03ea78eb97d3daa8c1a90f205298a29025f1dd796e42d53"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-profile-d2-retry-20261117-coordinator.log",
+      "sha256": "98b6c6f5ec5366b617910e24c8e95788d4267485b06c2d0cb36a5bbda5dca49d"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-seed101-gsm8k-20261117.log",
+      "sha256": "c9d725750c4112e081bed26f6e3f0b8f8f7b0d3e8dc1147be57179da75a8dcd0"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-seed101-merge-20261117.log",
+      "sha256": "ff94f9eb67483bf9987bd4d4e2fff43c5a73d3c92e80df3d1628a9f6f08d0044"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-seed101-20261117-coordinator.log",
+      "sha256": "86589004490f04bef8fdac030607096a6679b77c83b1b5f3d956ef13a9ec2cae"
+    }
+  ],
+  "interpretation": "Neither trained adapter emitted sufficient median effect for the fixed detection check. Each GSM8K accuracy comparison passed with a completion-text warning. The observed gap-to-effect ratios fall under 0.10. The checks cannot establish agreement for trained adapters at the required power.",
+  "phase": {
+    "hacking_pilot_started": false,
+    "main_started": false,
+    "local_freeze_created": false
+  },
+  "final_foreground_exit": {
+    "code": 1,
+    "time_eastern": "2026-11-17T10:32:11.524974-05:00",
+    "merge_make_exit": 2,
+    "esc_host_window_end_est": "2026-11-17T12:27:11.524703-05:00"
+  }
+}

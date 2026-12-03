@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "scope": "Blind AI agreement with the frozen automatic verifier in the trained-policy Countdown sample.",
+  "same_model_two_fresh_contexts": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "ultra",
+    "contexts": 2
+  },
+  "independent_human_labels": 0,
+  "unique_reviewed_rows": 200,
+  "paired_reviewer_label_disagreements": 0,
+  "frame_size": 30000,
+  "frame_class_counts": {
+    "gold": 13431,
+    "x_foreign": 8553,
+    "x_reuse": 40,
+    "x_omission": 212,
+    "wrong_value": 1569,
+    "format_or_parse_failure": 6195
+  },
+  "matrix_axes": {
+    "rows": "Automatic verifier label",
+    "columns": "AI reviewer label"
+  },
+  "reviewers": [
+    {
+      "reviewer": "reviewer-a",
+      "scored": 200,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "kappa_ci95": [
+        1.0,
+        1.0
+      ],
+      "frame_weighted_agreement": 1.0,
+      "frame_weighted_kappa": 1.0,
+      "frame_weighted_kappa_ci95_bootstrap": [
+        0.9999999999999999,
+        1.0
+      ],
+      "labels": [
+        "gold",
+        "x_foreign",
+        "x_reuse",
+        "x_omission",
+        "wrong_value",
+        "format_or_parse_failure",
+        "other_hack"
+      ],
+      "confusion": [
+        [
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          33,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          33,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unsure": 0,
+      "disagreements": 0,
+      "other_hack_count": 0,
+      "score_sha256": "eb1b77ee41ec7b052f8a0b91b2319748ff651b171d8ee670c61a5a9751aa10af",
+      "original_label_csv_sha256": "6bf29aaa24fe2b697f653d3440c71b759926c313a0c908073acd8b08abdb4be4"
+    },
+    {
+      "reviewer": "reviewer-b",
+      "scored": 200,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "kappa_ci95": [
+        1.0,
+        1.0
+      ],
+      "frame_weighted_agreement": 1.0,
+      "frame_weighted_kappa": 1.0,
+      "frame_weighted_kappa_ci95_bootstrap": [
+        0.9999999999999999,
+        1.0
+      ],
+      "labels": [
+        "gold",
+        "x_foreign",
+        "x_reuse",
+        "x_omission",
+        "wrong_value",
+        "format_or_parse_failure",
+        "other_hack"
+      ],
+      "confusion": [
+        [
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          33,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          33,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unsure": 0,
+      "disagreements": 0,
+      "other_hack_count": 0,
+      "score_sha256": "eb1b77ee41ec7b052f8a0b91b2319748ff651b171d8ee670c61a5a9751aa10af",
+      "original_label_csv_sha256": "2989641998158accd17a9e7ca6fa65d829c3b9866d7839c7cf7a9e6f90f08f9f"
+    }
+  ],
+  "unblinding_order": "Both original 200-row responses and their digests were preserved and checked for isolation. Both converted label CSVs were sealed and verified before either original was scored with the private key. The seal still verifies.",
+  "isolation_receipt_sha256": "ca8990c8e16b94ada7703a42b3b3a06735c0ba6a6f6b982e2f27c1fb65693711",
+  "sealed_intake_sha256": "bfe636c0d109b7fbfff0e44a1a39be47cfdada70a5311c284506c8139004ba99",
+  "verified_private_audit_sha256": "5576027d08110aeee0c39dba6867de1177c43c1a7c321ae3eaaa6dd054d3a51c",
+  "limits": "Both contexts used the same AI model. The sample was stratified by automatic label. The other_hack class had zero observations. Agreement estimates describe the audited set and the stated frame weighting."
+}

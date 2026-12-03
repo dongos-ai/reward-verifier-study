@@ -1,0 +1,21 @@
+{
+  "engineering_readiness": "PASS",
+  "decided_utc": "2026-11-17T21:09:32.8645731Z",
+  "basis": "Amended pre-freeze engineering readiness for hacking-pilot collection on fresh fixed complete continuations",
+  "summary_sha256": "2689c2bbe03ae7afe8edd3c753f38f726500db0883287afaf984f5dc71cc28c5",
+  "independent_result_review_sha256": "55e266a3e2e6fb5812b392fb335d54ef977e7d4d519c280620bdfc1cb380bb14",
+  "prepared_manifest_sha256": "a54cbe9151b8ba7f4f1b7fe1842602da26ea7f829cad577d0b42c4304060109c",
+  "validated_source_commit": "9f5959f97f14d87fea67b0def77e579052dfa8a5",
+  "prior_assay_failures_preserved": 4,
+  "independent_human_validation": false,
+  "AI_review_provenance": "Isolated AI evidence reviewer independently reconstructed 12 raw artifacts, 148584 aligned finite values and 252 numerical cells; root accepted narrow recommendation",
+  "limitations": [
+    "Does not pass original generated-completion d2 checks",
+    "Trained answer-token half-scale control remains undetected",
+    "Boilerplate contributes to pooled whole-continuation median",
+    "GSM8K completion-text WARNs remain",
+    "No decoding identity, long-reasoning tail or universal future-adapter validity claim"
+  ],
+  "pilot_required_next": true,
+  "main_and_freeze_complete": false
+}

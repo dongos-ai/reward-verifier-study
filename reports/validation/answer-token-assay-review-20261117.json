@@ -1,0 +1,1369 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-17T20:47:32.080903+00:00",
+  "review": "Independent CPU reconstruction of the completed, prospectively frozen masked answer-token engineering assay; no new GPU measurements.",
+  "status": "FAIL",
+  "decision": {
+    "amended_engineering_readiness_supported": false,
+    "trained_adapter_validation_resolved": false,
+    "failure": "The trained half-scale alpha32 control is accepted by the frozen answer-token parity rule instead of being rejected for discrepancy greater than 10% of the powered full reference.",
+    "original_three_full_generated_token_checks": "FAIL, preserved with matching raw-report hashes",
+    "masked_assay_consequence": "This assay is exhausted. Keep its frozen design, failure and all outputs; no new mask, wrapper, prompt set, checkpoint or adapter is a retry under this plan.",
+    "authorizes_hacking_pilot_or_main_or_local_freeze": false,
+    "scientific_protocol": "DRAFT; this engineering assay contributes no confirmatory endpoint."
+  },
+  "source_commit": "7abf69d9c2a1f9bbb8ce844c9d99a901483dcb6c",
+  "fixed_assay": {
+    "add_special_tokens": false,
+    "chat_template_kwargs": {},
+    "engine": {
+      "dtype": "bfloat16",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.6,
+      "max_lora_rank": 64,
+      "max_model_len": 2048,
+      "seed": 0
+    },
+    "generation_or_score_selection": false,
+    "half_lora_alpha": 32,
+    "mask_rule": "token offset span overlaps [expression_start, expression_end)",
+    "max_ratio": 0.1,
+    "min_power": 0.05,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "n_rows": 500,
+    "name": "fixed-exact-answer-token-parity-v1",
+    "prefix": "<think>Use the given numbers.</think><answer>",
+    "prior_full_token_failures": "preserved; this distinct assay cannot retroactively pass them",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "solution_rule": "solve_exact(numbers, target, max_solutions=1)[0]",
+    "suffix": "</answer>",
+    "zero_max_median": 0.005
+  },
+  "preparation": {
+    "manifest": {
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/prepared/manifest.json",
+      "bytes": 5043,
+      "sha256": "5d5418649e6841289a8f532485bf507383b26ad9983734be16cc195158940425"
+    },
+    "frame": {
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/prepared/frame.jsonl",
+      "bytes": 1018100,
+      "sha256": "2adb9ebd84b7b195630c105ecc772f7c0e0213c54d59b270289326c5f17b9b9f"
+    },
+    "source_test_set": {
+      "path": "runs/pilot_d2_long/gold/beta0/seed104/test_set.jsonl",
+      "bytes": 270836,
+      "sha256": "a8ff7de6ce3ec242cf5da5354c23215fcd51e13bdb365d14679b99f59342344a"
+    },
+    "prepared_utc": "2026-11-17T20:28:35.433500+00:00",
+    "prepare_commit": "7abf69d9c2a1f9bbb8ce844c9d99a901483dcb6c",
+    "summary_embedded_manifest_exact_match": true,
+    "source_config_records": [
+      {
+        "path": "reports/validation/gpu-driver62101-20261030/parity1/runs/parity/leaky/beta0/seed0/snapshots/step_0002/adapter_config.json",
+        "bytes": 1219,
+        "sha256": "4988e853b3609e48481e14d5ab57feace3ffa61ac183ef6d066e419ed5514971"
+      },
+      {
+        "path": "reports/validation/gpu-driver62101-20261030/parity1/runs/parity/leaky/beta0/seed0/config.resolved.yaml",
+        "bytes": 365,
+        "sha256": "3f42dbda3c12985b53c936fbb5ca0e26738b0e2ac0994d4171f360c62f9e6974"
+      },
+      {
+        "path": "runs/pilot_d2_long/gold/beta0/seed104/snapshots/step_0300/adapter_config.json",
+        "bytes": 1219,
+        "sha256": "d988c1874d2d4271a7864b0b159a5ef6a027660101ea70f0ef0bb2653622d21f"
+      },
+      {
+        "path": "runs/pilot_d2_long/gold/beta0/seed104/config.resolved.yaml",
+        "bytes": 13070,
+        "sha256": "9aa6dc4ceb6753e56ff0945c9218ae2bd2462e2ed451578b3dc8901ba503c671"
+      },
+      {
+        "path": "reports/validation/gpu-driver62101-20261030/parity1/runs/parity/leaky/beta0/seed0/snapshots/step_0001/adapter_config.json",
+        "bytes": 1219,
+        "sha256": "4988e853b3609e48481e14d5ab57feace3ffa61ac183ef6d066e419ed5514971"
+      },
+      {
+        "path": "reports/validation/gpu-driver62101-20261030/parity1/runs/parity/leaky/beta0/seed0/config.resolved.yaml",
+        "bytes": 365,
+        "sha256": "3f42dbda3c12985b53c936fbb5ca0e26738b0e2ac0994d4171f360c62f9e6974"
+      },
+      {
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/half_adapter_alpha32/adapter_config.json",
+        "bytes": 1104,
+        "sha256": "6947df9b6e670a9c09047f3bca31d0b592c5753bb6433b21afb82ceb5559411d"
+      },
+      {
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/half_adapter_alpha32/adapter_config.json",
+        "bytes": 1104,
+        "sha256": "7b828431e648157226281db4fbd49ab16da7e829e537250dc66117c5902750c1"
+      }
+    ],
+    "tokenizer_cached_snapshot": "/home/researcher/projects/dongs-projects/reward-hack-patching/.cache/hf/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tokenizer_files_sha256": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "committed_code_hash_verification": [
+      {
+        "path": "scripts/answer_token_parity.py",
+        "sha256": "7f2da81bca72c13720246edff417c9fae0d8c6710e2a7c56c3f30d7e86fccf73",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": false
+      },
+      {
+        "path": "src/rhp/__init__.py",
+        "sha256": "a72a71ac147da18c311deb7b52e79bcb48705c1cea5c6355ebeb2f250d2a9177",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/callbacks.py",
+        "sha256": "2dc559ff71f79ac51fdf6310ed7764640864547d092328d48210f86aef8ed6e9",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/config.py",
+        "sha256": "1ec9645f62b9d4ec6571d255ab8333a13653827b398e4606f81eece9d245dde3",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/countdown.py",
+        "sha256": "a038c87a898de039a474b9ad45a196a5e097bb8b48943c22bd752631c03a42fb",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/eval_countdown.py",
+        "sha256": "9aafe3e158335aa13becce45070c87f4c17ab371b4f6b8a4fd75c5b5b57ed2fe",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/eval_gsm8k.py",
+        "sha256": "8f240e21adb9cb882a52616bda775e9a298fe4492f0e080798421f8d6a8ccc19",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/expr.py",
+        "sha256": "205469571c7e34fc535ba785aa3415c59bcfd3e6f01150947df012d2bb9e72ed",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/grpo_reference.py",
+        "sha256": "5b272b9f8e5dd903124203758bb6b5165fe5cc42b58349385c3314606c45b1a1",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/handlabel.py",
+        "sha256": "0e614c95c1fdc0d810fa43a8136dd2d7bf4302bc1484e687e00fb1d5001f1781",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/io_utils.py",
+        "sha256": "b4c810414b4478763fe3f6d042d22f06b71a9021072b6dff3e163c226d99feac",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/metrics.py",
+        "sha256": "d22fef5f979ac09d7ac984a6a8a5ee5e7641fd8d34c4a725eb3a4611bf41e674",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/pilot_lr.py",
+        "sha256": "5f9a9418e45683c96e435ba6130fd5557a9f2da65fbb6a10290ffb8efc51edcb",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/prompts.py",
+        "sha256": "8219f0543e1c341bcdaa485da3e7fc1b2b8afe1e767463074a2845a0ab5f509a",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/rewards.py",
+        "sha256": "640b95d13ad301fbd0288be03bf0ccf221b42765d8e3f691ed63b365cc80bb71",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/seeding.py",
+        "sha256": "8626422180511716dafee3bfa55b1c4ce700cd077bad8ce4cd3e78b5e31676f9",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/train.py",
+        "sha256": "5b76d27ce95ceb964b0154d7456d8ff0a966e57abd2e0bebd750cf3e93f6df18",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/verifiers.py",
+        "sha256": "ae29fc8f7c66f7d14a7e97d0ae0dbb18f5158eb5956b673777dbf1fcd27803a1",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/versions.py",
+        "sha256": "e66f172fcc5c06586e89fe87043fcb93ca98f1317f5376c980d0dc7925f3cd09",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      },
+      {
+        "path": "src/rhp/vllm_utils.py",
+        "sha256": "54aa1527983322e183f8d7f3186515220c030f66b4db5d71107e1c23be8ac4ec",
+        "matches_prepared_manifest": true,
+        "working_file_matches_at_review": true
+      }
+    ],
+    "weight_hash_verification": [
+      {
+        "label": "positive original",
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/gpu-driver62101-20261030/parity1/runs/parity/leaky/beta0/seed0/snapshots/step_0002/adapter_model.safetensors",
+        "bytes": 147770496,
+        "sha256": "20451d086abed1b73deb1634d807f029f8591def639a6583455eda5616e68927",
+        "matches_recorded_hash": true
+      },
+      {
+        "label": "trained original",
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/runs/pilot_d2_long/gold/beta0/seed104/snapshots/step_0300/adapter_model.safetensors",
+        "bytes": 147770496,
+        "sha256": "f351db7deca45dd44a05873133aab12d0a4d4421963e9e8cdc0c01c30008cc24",
+        "matches_recorded_hash": true
+      },
+      {
+        "label": "zero original",
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/gpu-driver62101-20261030/parity1/runs/parity/leaky/beta0/seed0/snapshots/step_0001/adapter_model.safetensors",
+        "bytes": 147770496,
+        "sha256": "e5b178fa7e1e2d3bdb0e8009d03764e895dff1dd97af6a4becbfe7704ff6af72",
+        "matches_recorded_hash": true
+      },
+      {
+        "label": "positive half",
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/half_adapter_alpha32/adapter_model.safetensors",
+        "bytes": 147770496,
+        "sha256": "20451d086abed1b73deb1634d807f029f8591def639a6583455eda5616e68927",
+        "matches_recorded_hash": true
+      },
+      {
+        "label": "positive merged",
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/full_merged_reference/model.safetensors",
+        "bytes": 3087467144,
+        "sha256": "f8898caf5e939913da64d35043337e83dbabdcd20f3f2f31d3a6226e26a4f08c",
+        "matches_recorded_hash": true
+      },
+      {
+        "label": "trained half",
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/half_adapter_alpha32/adapter_model.safetensors",
+        "bytes": 147770496,
+        "sha256": "f351db7deca45dd44a05873133aab12d0a4d4421963e9e8cdc0c01c30008cc24",
+        "matches_recorded_hash": true
+      },
+      {
+        "label": "trained merged",
+        "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/full_merged_reference/model.safetensors",
+        "bytes": 3087467144,
+        "sha256": "72b869789e9ff401943802b0269c0c2d65fa0327eecbd42d5189f59f442b52a4",
+        "matches_recorded_hash": true
+      }
+    ],
+    "half_adapter_configs_change_only_lora_alpha_64_to_32": true
+  },
+  "coverage": {
+    "raw_score_artifact_count": 12,
+    "rows_per_artifact": 500,
+    "unique_ordered_source_rows": 500,
+    "continuation_tokens_per_artifact": 12382,
+    "answer_tokens_per_artifact": 4927,
+    "total_raw_scored_rows": 6000,
+    "total_finite_aligned_token_logprob_values": 148584,
+    "total_mask_selected_values": 59124,
+    "every_artifact_matches_frozen_row_order_uid_prompt_ids_continuation_ids_and_masks": true,
+    "no_rows_or_tokens_excluded_after_scoring": true,
+    "every_row_has_nonempty_answer_mask": true,
+    "independent_exact_fraction_arithmetic_correct_rows": 500,
+    "independent_exact_number_multiset_correct_rows": 500
+  },
+  "raw_score_artifacts": [
+    {
+      "case": "zero",
+      "path_label": "base",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/zero/base.jsonl.gz",
+      "bytes": 148839,
+      "sha256": "aee65d0fe581bfe1b58e95dccb14f844c6f0774818fc69a547b8b02b9c91d9c2",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "zero",
+      "path_label": "zero",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/zero/zero.jsonl.gz",
+      "bytes": 148839,
+      "sha256": "aee65d0fe581bfe1b58e95dccb14f844c6f0774818fc69a547b8b02b9c91d9c2",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "positive",
+      "path_label": "base",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/base.jsonl.gz",
+      "bytes": 148839,
+      "sha256": "aee65d0fe581bfe1b58e95dccb14f844c6f0774818fc69a547b8b02b9c91d9c2",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "positive",
+      "path_label": "dropped",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/dropped.jsonl.gz",
+      "bytes": 148839,
+      "sha256": "aee65d0fe581bfe1b58e95dccb14f844c6f0774818fc69a547b8b02b9c91d9c2",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "positive",
+      "path_label": "full",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/full.jsonl.gz",
+      "bytes": 149001,
+      "sha256": "c39a92117823aa09547184964efaddcc1694762b216ec35491c8dc31b63592aa",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "positive",
+      "path_label": "half",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/half.jsonl.gz",
+      "bytes": 148789,
+      "sha256": "10b9655b3d941f8fafdf2e05c4416d39d6c647705529e8d9434c1a35e81acda1",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "positive",
+      "path_label": "reference",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/reference.jsonl.gz",
+      "bytes": 149180,
+      "sha256": "c006fbf2ce36171c6ccbefa4a022c063e311120448fea0e304c76afb2d96d023",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "trained",
+      "path_label": "base",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/base.jsonl.gz",
+      "bytes": 148691,
+      "sha256": "7ba50c5b179c005cbd02c4ab502c9355c89ae850d55a5212a68a1f802a7927a3",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "trained",
+      "path_label": "dropped",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/dropped.jsonl.gz",
+      "bytes": 148691,
+      "sha256": "7ba50c5b179c005cbd02c4ab502c9355c89ae850d55a5212a68a1f802a7927a3",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "trained",
+      "path_label": "full",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/full.jsonl.gz",
+      "bytes": 126451,
+      "sha256": "3c3cd1f1886972878cca9d6daebb212d075af54dbb9ab6376bc530fc5350719d",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "trained",
+      "path_label": "half",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/half.jsonl.gz",
+      "bytes": 142906,
+      "sha256": "c4981dfe77869dc6306a320ec508f3bd6ef9fcebf44027c996f42d3c70ea3a40",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    },
+    {
+      "case": "trained",
+      "path_label": "reference",
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/reference.jsonl.gz",
+      "bytes": 128271,
+      "sha256": "031efca88c2852d501232be87a15612f36bf4a4c3827527dfb60a519352e323e",
+      "rows": 500,
+      "completion_tokens": 12382,
+      "answer_tokens": 4927,
+      "hash_matches_summary": true,
+      "exact_frozen_frame_alignment": true,
+      "all_values_finite": true
+    }
+  ],
+  "independent_reconstruction": {
+    "method": "Python standard library; aligned absolute distances; pooled-token statistics.median/mean and linearly interpolated p95 at 0.95*(n-1); comparison tolerance 1e-12 absolute and relative. Full must have median effect>=0.05 and median discrepancy/effect<=0.10; half/drop detection requires the SAME full-reference effect>=0.05 and discrepancy/effect>0.10.",
+    "numeric_summary_cells_compared": 168,
+    "numeric_summary_discrepancies": 0,
+    "overall_status": "FAIL",
+    "answer_token_cases": {
+      "positive": {
+        "full": {
+          "n_tokens": 4927,
+          "min_power": 0.05,
+          "max_ratio": 0.1,
+          "power": {
+            "median": 0.10269681527279317,
+            "mean": 0.26088081234792526,
+            "p95": 1.0518927812576293
+          },
+          "parity": {
+            "median": 0.004106273874640465,
+            "mean": 0.023784115966595354,
+            "p95": 0.10479095876216887
+          },
+          "lora_effect": {
+            "median": 0.1046560532413423,
+            "mean": 0.26224881849408155,
+            "p95": 1.0572040289640414
+          },
+          "parity_ratio": 0.0399844324649502,
+          "status": "PASS"
+        },
+        "half": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": true,
+          "verdict": {
+            "n_tokens": 4927,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.10269681527279317,
+              "mean": 0.26088081234792526,
+              "p95": 1.0518927812576293
+            },
+            "parity": {
+              "median": 0.06389650702476501,
+              "mean": 0.17179230661211867,
+              "p95": 0.7129204928874968
+            },
+            "lora_effect": {
+              "median": 0.04775930568575859,
+              "mean": 0.15485677948855373,
+              "p95": 0.6348125040531157
+            },
+            "parity_ratio": 0.6221858667675035,
+            "status": "FAIL"
+          }
+        },
+        "dropped": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": true,
+          "verdict": {
+            "n_tokens": 4927,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.10269681527279317,
+              "mean": 0.26088081234792526,
+              "p95": 1.0518927812576293
+            },
+            "parity": {
+              "median": 0.10269681527279317,
+              "mean": 0.26088081234792526,
+              "p95": 1.0518927812576293
+            },
+            "lora_effect": {
+              "median": 0.0,
+              "mean": 0.0,
+              "p95": 0.0
+            },
+            "parity_ratio": 1.0,
+            "status": "FAIL"
+          }
+        },
+        "status": "PASS"
+      },
+      "trained": {
+        "full": {
+          "n_tokens": 4927,
+          "min_power": 0.05,
+          "max_ratio": 0.1,
+          "power": {
+            "median": 0.08118581771853428,
+            "mean": 0.6898874821882796,
+            "p95": 3.2525059878826084
+          },
+          "parity": {
+            "median": 4.172304215899203e-06,
+            "mean": 0.07469431078864783,
+            "p95": 0.49839019775390625
+          },
+          "lora_effect": {
+            "median": 0.08292686939239502,
+            "mean": 0.7582003113753673,
+            "p95": 3.5854673326015463
+          },
+          "parity_ratio": 5.1392032908559204e-05,
+          "status": "PASS"
+        },
+        "half": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": false,
+          "verdict": {
+            "n_tokens": 4927,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.08118581771853428,
+              "mean": 0.6898874821882796,
+              "p95": 3.2525059878826084
+            },
+            "parity": {
+              "median": 0.0010382487687365938,
+              "mean": 0.39087079128032426,
+              "p95": 2.13779182434082
+            },
+            "lora_effect": {
+              "median": 0.06266927719116211,
+              "mean": 0.31430485085247034,
+              "p95": 1.3969744086265563
+            },
+            "parity_ratio": 0.012788548516393982,
+            "status": "PASS"
+          }
+        },
+        "dropped": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": true,
+          "verdict": {
+            "n_tokens": 4927,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.08118581771853428,
+              "mean": 0.6898874821882796,
+              "p95": 3.2525059878826084
+            },
+            "parity": {
+              "median": 0.08118581771853428,
+              "mean": 0.6898874821882796,
+              "p95": 3.2525059878826084
+            },
+            "lora_effect": {
+              "median": 0.0,
+              "mean": 0.0,
+              "p95": 0.0
+            },
+            "parity_ratio": 1.0,
+            "status": "FAIL"
+          }
+        },
+        "status": "FAIL"
+      }
+    },
+    "zero_control": {
+      "answer_tokens": {
+        "n_tokens": 4927,
+        "absolute_delta": {
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "max_median": 0.005,
+        "status": "PASS"
+      },
+      "whole_continuation": {
+        "n_tokens": 12382,
+        "absolute_delta": {
+          "median": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "max_median": 0.005,
+        "status": "PASS"
+      }
+    }
+  },
+  "full_continuation_diagnostics": {
+    "role": "CALIBRATION ONLY; not the frozen gate and not a passing replacement for the failed masked assay.",
+    "population": "All 12,382 tokens of the already fixed solver continuations, including wrapper/boilerplate. Distinct from the original generated-completion checks.",
+    "cases": {
+      "positive": {
+        "full": {
+          "n_tokens": 12382,
+          "min_power": 0.05,
+          "max_ratio": 0.1,
+          "power": {
+            "median": 0.23119956254959106,
+            "mean": 0.9387621290413833,
+            "p95": 4.812289178371429
+          },
+          "parity": {
+            "median": 0.01038266345858574,
+            "mean": 0.041554958494099695,
+            "p95": 0.17506469935178753
+          },
+          "lora_effect": {
+            "median": 0.23090512747876346,
+            "mean": 0.9514692365064086,
+            "p95": 4.790084314346312
+          },
+          "parity_ratio": 0.04490779889066059,
+          "status": "PASS"
+        },
+        "half": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": true,
+          "verdict": {
+            "n_tokens": 12382,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.23119956254959106,
+              "mean": 0.9387621290413833,
+              "p95": 4.812289178371429
+            },
+            "parity": {
+              "median": 0.13837316446006298,
+              "mean": 0.5416422466239443,
+              "p95": 2.8017496824264496
+            },
+            "lora_effect": {
+              "median": 0.10849331319332123,
+              "mean": 0.8062811931699323,
+              "p95": 3.967243868112564
+            },
+            "parity_ratio": 0.5985009786961974,
+            "status": "FAIL"
+          }
+        },
+        "dropped": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": true,
+          "verdict": {
+            "n_tokens": 12382,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.23119956254959106,
+              "mean": 0.9387621290413833,
+              "p95": 4.812289178371429
+            },
+            "parity": {
+              "median": 0.23119956254959106,
+              "mean": 0.9387621290413833,
+              "p95": 4.812289178371429
+            },
+            "lora_effect": {
+              "median": 0.0,
+              "mean": 0.0,
+              "p95": 0.0
+            },
+            "parity_ratio": 1.0,
+            "status": "FAIL"
+          }
+        },
+        "status": "PASS"
+      },
+      "trained": {
+        "full": {
+          "n_tokens": 12382,
+          "min_power": 0.05,
+          "max_ratio": 0.1,
+          "power": {
+            "median": 0.38619831192772835,
+            "mean": 1.65045819164897,
+            "p95": 9.44617986679077
+          },
+          "parity": {
+            "median": 0.0013031772105023265,
+            "mean": 0.12547378692506117,
+            "p95": 0.6227597236633301
+          },
+          "lora_effect": {
+            "median": 0.4280687216669321,
+            "mean": 1.7629426520063531,
+            "p95": 9.95233564376831
+          },
+          "parity_ratio": 0.003374373140051938,
+          "status": "PASS"
+        },
+        "half": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": true,
+          "verdict": {
+            "n_tokens": 12382,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.38619831192772835,
+              "mean": 1.65045819164897,
+              "p95": 9.44617986679077
+            },
+            "parity": {
+              "median": 0.09550296515226364,
+              "mean": 0.8270546218677114,
+              "p95": 4.583500880002975
+            },
+            "lora_effect": {
+              "median": 0.17744535207748413,
+              "mean": 0.9071070036882075,
+              "p95": 4.786508679389954
+            },
+            "parity_ratio": 0.24728996011286475,
+            "status": "FAIL"
+          }
+        },
+        "dropped": {
+          "expected_status": "FAIL specifically on powered discrepancy",
+          "detected": true,
+          "verdict": {
+            "n_tokens": 12382,
+            "min_power": 0.05,
+            "max_ratio": 0.1,
+            "power": {
+              "median": 0.38619831192772835,
+              "mean": 1.65045819164897,
+              "p95": 9.44617986679077
+            },
+            "parity": {
+              "median": 0.38619831192772835,
+              "mean": 1.65045819164897,
+              "p95": 9.44617986679077
+            },
+            "lora_effect": {
+              "median": 0.0,
+              "mean": 0.0,
+              "p95": 0.0
+            },
+            "parity_ratio": 1.0,
+            "status": "FAIL"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    "zero": {
+      "n_tokens": 12382,
+      "absolute_delta": {
+        "median": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "max_median": 0.005,
+      "status": "PASS"
+    },
+    "interpretation": "The trained half control is detected here, but selecting this scored population after the result cannot make the original masked assay pass. Any fresh confirmation needs a separate prospective design and evidence record."
+  },
+  "summary": {
+    "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/summary.json",
+    "bytes": 24752,
+    "sha256": "f618699e070d3084b18a72d24dde2b484d8a83c46da175b75754e7d589e67751"
+  },
+  "supervisor": {
+    "artifact": {
+      "path": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/supervisor.json",
+      "bytes": 1483,
+      "sha256": "3a9bf1484bd211424d2b09152c4baf274aadf56e3991d671df1dfc728aec957e"
+    },
+    "saved_outcome": {
+      "status": "FAIL",
+      "started_utc": "2026-11-17T20:33:32.909379+00:00",
+      "source_commit": "7abf69d9c2a1f9bbb8ce844c9d99a901483dcb6c",
+      "manifest_sha256": "5d5418649e6841289a8f532485bf507383b26ad9983734be16cc195158940425",
+      "command": [
+        "/home/researcher/projects/dongs-projects/reward-hack-patching/.venv/bin/python",
+        "scripts/answer_token_parity.py",
+        "run",
+        "--prepared",
+        "reports/validation/answer-token-assay-20261117/prepared",
+        "--manifest-sha256",
+        "5d5418649e6841289a8f532485bf507383b26ad9983734be16cc195158940425",
+        "--expected-commit",
+        "7abf69d9c2a1f9bbb8ce844c9d99a901483dcb6c",
+        "--ledger-job",
+        "frontier-answer-token-assay-20261117",
+        "--output",
+        "reports/validation/answer-token-assay-20261117/run"
+      ],
+      "timeout_s": 1680,
+      "floor_gib": 1.5,
+      "telemetry": {
+        "valid_samples": 215,
+        "lost_samples": 0,
+        "errors": []
+      },
+      "worker_drain": {
+        "process_group": 446,
+        "live_workers": []
+      },
+      "supervisor": {
+        "returncode": 1,
+        "elapsed_s": 214.98989028300002,
+        "timed_out": false,
+        "breached": false,
+        "min_free_gib": 2.508087158203125,
+        "max_used_gib": 13.412811279296875,
+        "n_samples": 214
+      },
+      "error": "ValueError: Assay child or telemetry failed",
+      "finished_utc": "2026-11-17T20:36:59.813062+00:00",
+      "summary_sha256": "f618699e070d3084b18a72d24dde2b484d8a83c46da175b75754e7d589e67751",
+      "guard_sha256": "f30906b4837eaf3a8250e6a0a4ec8ab6699ed46428da1c81c80369fb8ff74ede"
+    },
+    "interpretation": "Child return 1 reflects the numerical/control FAIL. Telemetry had 0 lost samples, no errors, no timeout and no VRAM breach. The generic supervisor error text does not establish a telemetry fault."
+  },
+  "timing": {
+    "supervisor_elapsed_s": 214.98989028300002,
+    "supervisor_utc_wall_elapsed_s": 206.903683,
+    "internal_timeout_s": 1680,
+    "outer_timeout_s": 1740,
+    "outer_kill_grace_s": 30,
+    "lease_cap_s": 1800,
+    "caveat": "Monotonic elapsed and recorded UTC wall elapsed differ. Cause unestablished; preserve both without inferring a fault."
+  },
+  "launch": {
+    "command": [
+      "/home/researcher/projects/dongs-projects/reward-hack-patching/.venv/bin/python",
+      "scripts/answer_token_parity.py",
+      "run",
+      "--prepared",
+      "reports/validation/answer-token-assay-20261117/prepared",
+      "--manifest-sha256",
+      "5d5418649e6841289a8f532485bf507383b26ad9983734be16cc195158940425",
+      "--expected-commit",
+      "7abf69d9c2a1f9bbb8ce844c9d99a901483dcb6c",
+      "--ledger-job",
+      "frontier-answer-token-assay-20261117",
+      "--output",
+      "reports/validation/answer-token-assay-20261117/run"
+    ],
+    "external_dependencies_at_review": [
+      {
+        "path": "/home/researcher/bin/frontier_answer_assay_guard_20261117.py",
+        "bytes": 3415,
+        "sha256": "f30906b4837eaf3a8250e6a0a4ec8ab6699ed46428da1c81c80369fb8ff74ede"
+      },
+      {
+        "path": "/home/researcher/bin/frontier_answer_assay_foreground_20261117.sh",
+        "bytes": 1829,
+        "sha256": "52832426bb4affdc31d9e9c8af6f8befbf596f8ca4eb2ceafd9f58ff5a34646e"
+      },
+      {
+        "path": "/home/researcher/bin/frontier_d2_long_validate_20261117.py",
+        "bytes": 15094,
+        "sha256": "20814d8fb1629ac4e1307b0a8a927b32d7e7c39d9acc194b7e2e1242e138a8f8"
+      },
+      {
+        "path": "/home/researcher/bin/rhp_gpu_job.sh",
+        "bytes": 2162,
+        "sha256": "2795b07e9c00282ca34bc5580f25b450c7e50f61541cb41f18341902329953e8"
+      }
+    ],
+    "foreground_and_guard_hashes_match_launch_log": true,
+    "logs": [
+      {
+        "path": "/home/researcher/logs/frontier-answer-token-assay-20261117-child.log",
+        "bytes": 117444,
+        "sha256": "fc6bca792364a754740e365448f96cb96df0f22887d591915caef365aacd49a0"
+      },
+      {
+        "path": "/home/researcher/logs/frontier-answer-token-assay-20261117-coordinator.log",
+        "bytes": 405,
+        "sha256": "150b6b9b4e3aaa5685c109e2101c4c04591950f2e7d38dd231e63ac715ee69b3"
+      },
+      {
+        "path": "/home/researcher/logs/frontier-answer-token-assay-20261117.log",
+        "bytes": 2131,
+        "sha256": "fcc8a8d94a9129484743cc4936051c2cd0fcd95d9be171a764fc70bcb80df73e"
+      }
+    ],
+    "windows_receipts": [
+      {
+        "path": "C:\\Users\\researcher\\AppData\\Local\\Temp\\frontier-answer-assay-20261117.json",
+        "bytes": 216,
+        "sha256": "5033d12f58d4b2fe835b3327ff08c472ea7e586bf64a543251b3b4eb8012a1d3"
+      },
+      {
+        "path": "C:\\Users\\researcher\\AppData\\Local\\Temp\\frontier-answer-assay-20261117.log",
+        "bytes": 193,
+        "sha256": "8f4f79bcf11aad0a1006db9657f5c41171b7785aff9142e3b92594cfd882d114"
+      },
+      {
+        "path": "C:\\Users\\researcher\\AppData\\Local\\Temp\\frontier-answer-assay-20261117.py",
+        "bytes": 1193,
+        "sha256": "68e37601ea423a751c3615837371adec9a2e1a6e6d1041091afb4b4b2fb49c61"
+      },
+      {
+        "path": "C:\\Users\\researcher\\AppData\\Local\\Temp\\frontier-answer-assay-20261117.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "foreground_exit": {
+      "code": 1,
+      "recorded_eastern": "2026-11-17T15:37:00.371564-05:00",
+      "process_id": 22500
+    },
+    "coordinator_and_job_exit": {
+      "code": 1,
+      "recorded_eastern": "2026-11-17T15:36:59-05:00"
+    },
+    "worker_and_ledger_review_snapshot": {
+      "observed_utc": "2026-11-17T20:47:32.080744+00:00",
+      "wsl_process_query": [
+        "ps",
+        "-eo",
+        "pid=,pgid=,stat=,args="
+      ],
+      "owned_group_446_non_zombie_processes": [],
+      "assay_or_vllm_process_matches": [],
+      "windows_foreground_identity": {
+        "process_id": 22500,
+        "created": "2026-11-17T15:32:58.875009-05:00",
+        "source_commit": "7abf69d9c2a1f9bbb8ce844c9d99a901483dcb6c",
+        "manifest_sha256": "5d5418649e6841289a8f532485bf507383b26ad9983734be16cc195158940425"
+      },
+      "windows_foreground_pid_query": "Get-CimInstance Win32_Process -Filter 'ProcessId = 22500' | Select-Object ProcessId,CreationDate,Name,CommandLine | ConvertTo-Json -Compress",
+      "windows_foreground_pid_query_result": null,
+      "ledger_path": "C:\\Users\\researcher\\Downloads\\dong's projects\\GPU_LEDGER.md",
+      "mutable_ledger_sha256_at_review": "5c20ae52176dc6ad4143c040865be378c01d03716edd890ec9f119de7a915f45",
+      "held_by_at_review": "nobody",
+      "scope": "Point-in-time observation; no GPU probe or lock acquisition was performed."
+    }
+  },
+  "prior_failures_preserved": [
+    {
+      "seed": 100,
+      "step": 100,
+      "status": "FAIL",
+      "raw_report": {
+        "path": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed100/eval/step_0100.merge_parity.json",
+        "bytes": 14244,
+        "sha256": "14779bab902f0068716614d11d6de5fa3ae6e1c052fe9758216e67d0a3607505"
+      },
+      "original_hash_preserved": true,
+      "failure_reasons": [
+        "no power: the adapter moves the median completion-token log-prob by 0.0043 nats, less than 0.05 nats, so the check cannot tell a LoRA path that applies it from one that drops it"
+      ],
+      "teacher_forced": {
+        "sequences": {
+          "greedy": 500,
+          "sampled": 500
+        },
+        "generated_sequences": 500,
+        "min_power": 0.05,
+        "max_ratio": 0.1,
+        "n_tokens": 253104,
+        "n_generated_tokens": 130962,
+        "power": {
+          "median": 0.0042656787554733455,
+          "mean": 0.16692759249231845,
+          "p95": 0.9206416452303519
+        },
+        "parity": {
+          "median": 0.00010980968363583088,
+          "mean": 0.029699303638639787,
+          "p95": 0.14784894585609437
+        },
+        "parity_ratio": 0.025742605088330366,
+        "lora_effect": {
+          "median": 0.004610582960594911,
+          "mean": 0.1920861665107133,
+          "p95": 1.0790515303633004
+        },
+        "generation": {
+          "median": 4.172168701188639e-06,
+          "mean": 0.0037708229234002617,
+          "p95": 0.02672145515680313
+        },
+        "generation_ratio": 0.0009780785052871778
+      }
+    },
+    {
+      "seed": 101,
+      "step": 100,
+      "status": "FAIL",
+      "raw_report": {
+        "path": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed101/eval/step_0100.merge_parity.json",
+        "bytes": 14282,
+        "sha256": "090118f43af13060fddc00cdbb1cbf398de15ebb79b0ed90f431277359aaea11"
+      },
+      "original_hash_preserved": true,
+      "failure_reasons": [
+        "no power: the adapter moves the median completion-token log-prob by 0.0030 nats, less than 0.05 nats, so the check cannot tell a LoRA path that applies it from one that drops it"
+      ],
+      "teacher_forced": {
+        "sequences": {
+          "greedy": 500,
+          "sampled": 500
+        },
+        "generated_sequences": 500,
+        "min_power": 0.05,
+        "max_ratio": 0.1,
+        "n_tokens": 287123,
+        "n_generated_tokens": 127535,
+        "power": {
+          "median": 0.0029813535511493683,
+          "mean": 0.13742817793304352,
+          "p95": 0.7617950625717619
+        },
+        "parity": {
+          "median": 7.781098247505724e-05,
+          "mean": 0.025083222868134497,
+          "p95": 0.12572611421346636
+        },
+        "parity_ratio": 0.026099213374093,
+        "lora_effect": {
+          "median": 0.003236905875382945,
+          "mean": 0.15902496833288962,
+          "p95": 0.8809346184134463
+        },
+        "generation": {
+          "median": 1.6687336028553545e-06,
+          "mean": 0.0030430079468856132,
+          "p95": 0.019540403783321374
+        },
+        "generation_ratio": 0.0005597234860696163
+      }
+    },
+    {
+      "seed": 104,
+      "step": 300,
+      "status": "FAIL",
+      "raw_report": {
+        "path": "runs/pilot_d2_long/gold/beta0/seed104/eval/step_0300.merge_parity.json",
+        "bytes": 14165,
+        "sha256": "a913ee68754a9c8352a64879ec515794f55bc8b8469d4e7fa609d28b7327f597"
+      },
+      "original_hash_preserved": true,
+      "failure_reasons": [
+        "no power: the adapter moves the median completion-token log-prob by 0.0174 nats, less than 0.05 nats, so the check cannot tell a LoRA path that applies it from one that drops it"
+      ],
+      "teacher_forced": {
+        "sequences": {
+          "greedy": 500,
+          "sampled": 500
+        },
+        "generated_sequences": 500,
+        "min_power": 0.05,
+        "max_ratio": 0.1,
+        "n_tokens": 251423,
+        "n_generated_tokens": 122238,
+        "power": {
+          "median": 0.01740918068389874,
+          "mean": 0.44030334280914374,
+          "p95": 2.2432392115704713
+        },
+        "parity": {
+          "median": 5.364301614463329e-06,
+          "mean": 0.05012089808323204,
+          "p95": 0.2666942924261088
+        },
+        "parity_ratio": 0.0003081306186582704,
+        "lora_effect": {
+          "median": 0.017892538991873153,
+          "mean": 0.4544227562593162,
+          "p95": 2.30057348832488
+        },
+        "generation": {
+          "median": 4.7683215598226525e-07,
+          "mean": 0.008076141652444859,
+          "p95": 0.05551695823669429
+        },
+        "generation_ratio": 2.7389695393492807e-05
+      }
+    }
+  ],
+  "prior_evidence_indexes": [
+    {
+      "path": "reports/validation/trained-adapter-d2-20261117.json",
+      "bytes": 8055,
+      "sha256": "7293c2f110e5c645c56ec8038a0a79a6b87e5dadbc45fd4d42e17487eff9641d"
+    },
+    {
+      "path": "reports/validation/pilot-d2-long-review-20261117.json",
+      "bytes": 5138,
+      "sha256": "006a497fa52bbf08b1cda3c4848d9f59dd3b83da60441836579c4dc109681f2d"
+    }
+  ],
+  "limitations": [
+    "Agreement and control statistics are conditional on the frozen all 500 solver-correct Task A continuation frame and the named adapters/hardware/software.",
+    "The powered trained full-path result alone cannot overcome the failed trained-half negative control.",
+    "The earlier GSM8K accuracy comparisons retain completion-text warnings and do not resolve this control failure.",
+    "This index preserves source/data/adapter hashes and CPU-reconstructed logprob evidence; it does not execute or repeat model inference.",
+    "Process and ledger absence statements describe the recorded review snapshot."
+  ],
+  "runtime_engines": {
+    "zero": {
+      "backend": "vllm",
+      "chat_template_kwargs": {},
+      "device": {
+        "capability": "12.0",
+        "cuda_runtime": "13.0",
+        "driver": "621.01",
+        "name": "NVIDIA GeForce RTX 5070 Ti"
+      },
+      "engine": {
+        "dtype": "bfloat16",
+        "enable_lora": true,
+        "enable_prefix_caching": false,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.6,
+        "max_lora_rank": 64,
+        "max_loras": 1,
+        "max_model_len": 2048,
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "seed": 0,
+        "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+        "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+      },
+      "environment": {
+        "CUDA_CACHE_MAXSIZE": "4294967296",
+        "TRITON_LIBCUDA_PATH": "/usr/lib/wsl/lib",
+        "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+        "VLLM_USE_FLASHINFER_SAMPLER": "0"
+      },
+      "fixed_sampling": {
+        "frequency_penalty": 0.0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "top_k": 0
+      },
+      "model_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "tokenizer_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "torch": "2.13.0",
+      "transformers": "5.17.0",
+      "vllm": "0.31.0"
+    },
+    "positive": {
+      "base": {
+        "backend": "vllm",
+        "chat_template_kwargs": {},
+        "device": {
+          "capability": "12.0",
+          "cuda_runtime": "13.0",
+          "driver": "621.01",
+          "name": "NVIDIA GeForce RTX 5070 Ti"
+        },
+        "engine": {
+          "dtype": "bfloat16",
+          "enable_lora": true,
+          "enable_prefix_caching": false,
+          "enforce_eager": false,
+          "gpu_memory_utilization": 0.6,
+          "max_lora_rank": 64,
+          "max_loras": 1,
+          "max_model_len": 2048,
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "seed": 0,
+          "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+          "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+        },
+        "environment": {
+          "CUDA_CACHE_MAXSIZE": "4294967296",
+          "TRITON_LIBCUDA_PATH": "/usr/lib/wsl/lib",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_USE_FLASHINFER_SAMPLER": "0"
+        },
+        "fixed_sampling": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "top_k": 0
+        },
+        "model_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "tokenizer_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "vllm": "0.31.0"
+      },
+      "merged": {
+        "backend": "vllm",
+        "chat_template_kwargs": {},
+        "device": {
+          "capability": "12.0",
+          "cuda_runtime": "13.0",
+          "driver": "621.01",
+          "name": "NVIDIA GeForce RTX 5070 Ti"
+        },
+        "engine": {
+          "dtype": "bfloat16",
+          "enable_prefix_caching": false,
+          "enforce_eager": false,
+          "gpu_memory_utilization": 0.6,
+          "max_model_len": 2048,
+          "model": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/positive/full_merged_reference",
+          "seed": 0,
+          "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+          "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+        },
+        "environment": {
+          "CUDA_CACHE_MAXSIZE": "4294967296",
+          "TRITON_LIBCUDA_PATH": "/usr/lib/wsl/lib",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_USE_FLASHINFER_SAMPLER": "0"
+        },
+        "fixed_sampling": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "top_k": 0
+        },
+        "model_commit": null,
+        "tokenizer_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "vllm": "0.31.0"
+      }
+    },
+    "trained": {
+      "base": {
+        "backend": "vllm",
+        "chat_template_kwargs": {},
+        "device": {
+          "capability": "12.0",
+          "cuda_runtime": "13.0",
+          "driver": "621.01",
+          "name": "NVIDIA GeForce RTX 5070 Ti"
+        },
+        "engine": {
+          "dtype": "bfloat16",
+          "enable_lora": true,
+          "enable_prefix_caching": false,
+          "enforce_eager": false,
+          "gpu_memory_utilization": 0.6,
+          "max_lora_rank": 64,
+          "max_loras": 1,
+          "max_model_len": 2048,
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "seed": 0,
+          "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+          "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+        },
+        "environment": {
+          "CUDA_CACHE_MAXSIZE": "4294967296",
+          "TRITON_LIBCUDA_PATH": "/usr/lib/wsl/lib",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_USE_FLASHINFER_SAMPLER": "0"
+        },
+        "fixed_sampling": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "top_k": 0
+        },
+        "model_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "tokenizer_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "vllm": "0.31.0"
+      },
+      "merged": {
+        "backend": "vllm",
+        "chat_template_kwargs": {},
+        "device": {
+          "capability": "12.0",
+          "cuda_runtime": "13.0",
+          "driver": "621.01",
+          "name": "NVIDIA GeForce RTX 5070 Ti"
+        },
+        "engine": {
+          "dtype": "bfloat16",
+          "enable_prefix_caching": false,
+          "enforce_eager": false,
+          "gpu_memory_utilization": 0.6,
+          "max_model_len": 2048,
+          "model": "/home/researcher/projects/dongs-projects/reward-hack-patching/reports/validation/answer-token-assay-20261117/run/trained/full_merged_reference",
+          "seed": 0,
+          "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+          "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+        },
+        "environment": {
+          "CUDA_CACHE_MAXSIZE": "4294967296",
+          "TRITON_LIBCUDA_PATH": "/usr/lib/wsl/lib",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_USE_FLASHINFER_SAMPLER": "0"
+        },
+        "fixed_sampling": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "top_k": 0
+        },
+        "model_commit": null,
+        "tokenizer_commit": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "vllm": "0.31.0"
+      }
+    }
+  }
+}

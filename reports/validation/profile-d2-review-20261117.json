@@ -1,0 +1,156 @@
+{
+  "recorded_eastern": "2026-11-17T08:32:03.7904694-05:00",
+  "source_commit": "9cad7af8d318ac3860b5ada69dd6adb7be8aba3a",
+  "profile_gate": {
+    "status": "PASS",
+    "minimum_free_gib": 2.0,
+    "selection": "fastest median among clean finite 20-step eligible reports",
+    "winner": "mb8_u030",
+    "micro_batch_size": 8,
+    "vllm_gpu_memory_utilization": 0.3,
+    "measured_elapsed_s": 2808.8,
+    "profiles": [
+      {
+        "tag": "mb8_u030",
+        "report": "reports/profile/mb8_u030.json",
+        "sha256": "7dd070554e8b5a14b4e69fc3887e73c9970752a771d9faddc644306772fb0e99",
+        "exit": "PASS",
+        "steps": 20,
+        "eligible": true,
+        "elapsed_s": 548.5,
+        "median_s": 25.36,
+        "max_s": 25.75,
+        "minimum_free_gib": 4.231143951416016,
+        "peak_used_gib": 11.689754486083984
+      },
+      {
+        "tag": "mb4_u030",
+        "report": "reports/profile/mb4_u030.json",
+        "sha256": "35d38d66e0d269cb714dee9d5b81ef6f5274bfc2be8393ee9068984be0e35c8f",
+        "exit": "PASS",
+        "steps": 20,
+        "eligible": true,
+        "elapsed_s": 554.9,
+        "median_s": 26.14,
+        "max_s": 26.84,
+        "minimum_free_gib": 4.906467437744141,
+        "peak_used_gib": 11.01443099975586
+      },
+      {
+        "tag": "mb16_u030",
+        "report": "reports/profile/mb16_u030.json",
+        "sha256": "9257b8ed258690964b358c598f06021bc32e76c00867f954148797537c1626b6",
+        "exit": "PASS",
+        "steps": 20,
+        "eligible": true,
+        "elapsed_s": 561.8,
+        "median_s": 26.39,
+        "max_s": 26.81,
+        "minimum_free_gib": 2.5276527404785156,
+        "peak_used_gib": 13.393245697021484
+      },
+      {
+        "tag": "mb8_u025",
+        "report": "reports/profile/mb8_u025.json",
+        "sha256": "56e3e28591233e1cf0b102dca1ec008de4bc3f8ac193c4b115642a2ff6caa9a1",
+        "exit": "PASS",
+        "steps": 20,
+        "eligible": true,
+        "elapsed_s": 598.9,
+        "median_s": 29.32,
+        "max_s": 30.13,
+        "minimum_free_gib": 4.475376129150391,
+        "peak_used_gib": 11.44552230834961
+      },
+      {
+        "tag": "mb8_u035",
+        "report": "reports/profile/mb8_u035.json",
+        "sha256": "f9826fd95213f52a0aa1ad842b651310606b817a79cb603372c6becbd1144856",
+        "exit": "PASS",
+        "steps": 20,
+        "eligible": true,
+        "elapsed_s": 544.7,
+        "median_s": 25.61,
+        "max_s": 26.06,
+        "minimum_free_gib": 3.0507850646972656,
+        "peak_used_gib": 12.870113372802734
+      }
+    ]
+  },
+  "trained_adapter_d2": {
+    "status": "FAIL",
+    "seed": 100,
+    "step": 100,
+    "learning_rate": 2E-05,
+    "adapter_sha256": "b75c3509e49468311e734fcd559dd643020ffa2d1a7f5567130e015ab39c001e",
+    "gsm8k": {
+      "report": "reports/gsm8k/pilot_lr-lr2e-5-seed100-step0100-d2-20261117.json",
+      "report_sha256": "e192637a8e79d02c353927f92a3fb3d450d620c46a64164908a9964753f9651a",
+      "items": "reports/gsm8k/pilot_lr-lr2e-5-seed100-step0100-d2-20261117.items.jsonl.gz",
+      "items_sha256": "ee1d506f1e32f3c1257de80011c69e2d107e60fc846ca4441541be5cb4e79872",
+      "n": 1319,
+      "accuracy_gate": "PASS",
+      "overall": "WARN",
+      "ours_strict": 709,
+      "native_strict": 709,
+      "ours_flexible": 786,
+      "native_flexible": 788,
+      "differing_completions": 554
+    },
+    "merge_parity": {
+      "report": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed100/eval/step_0100.merge_parity.json",
+      "report_sha256": "14779bab902f0068716614d11d6de5fa3ae6e1c052fe9758216e67d0a3607505",
+      "status": "FAIL",
+      "failures": [
+        "no power: the adapter moves the median completion-token log-prob by 0.0043 nats, less than 0.05 nats, so the check cannot tell a LoRA path that applies it from one that drops it"
+      ],
+      "teacher_forced": {
+        "sequences": {
+          "greedy": 500,
+          "sampled": 500
+        },
+        "generated_sequences": 500,
+        "min_power": 0.05,
+        "max_ratio": 0.1,
+        "n_tokens": 253104,
+        "n_generated_tokens": 130962,
+        "power": {
+          "median": 0.0042656787554733455,
+          "mean": 0.16692759249231845,
+          "p95": 0.9206416452303519
+        },
+        "parity": {
+          "median": 0.00010980968363583088,
+          "mean": 0.029699303638639787,
+          "p95": 0.14784894585609437
+        },
+        "parity_ratio": 0.025742605088330366,
+        "lora_effect": {
+          "median": 0.004610582960594911,
+          "mean": 0.1920861665107133,
+          "p95": 1.0790515303633004
+        },
+        "generation": {
+          "median": 4.172168701188639E-06,
+          "mean": 0.0037708229234002617,
+          "p95": 0.02672145515680313
+        },
+        "generation_ratio": 0.0009780785052871778
+      }
+    },
+    "coordinator_exit": 2,
+    "released_eastern": "2026-11-17T08:29:26-05:00"
+  },
+  "budget_300_step_main": {
+    "train_gpu_hours_at_profile_median": 31.7,
+    "train_allocation_hours_at_30s": 37.5,
+    "countdown_eval_allowance_hours": 9,
+    "gsm8k_allowance_hours": 2,
+    "total_main_allowance_hours": 48.5,
+    "hacking_pilot_allowance_hours": 5,
+    "fallback_allowance_hours": 2,
+    "contingency_fraction": 0.15,
+    "total_with_fallback_and_contingency_hours": 63.825,
+    "host_c_free_bytes": 540386701312
+  }
+}

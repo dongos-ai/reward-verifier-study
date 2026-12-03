@@ -1,0 +1,13 @@
+# Prospective engineering validation, docs/VALIDATION_RECOVERY.md, November 17.
+# One selected-rate gold run, pilot seed 104, final step 300 only for the d2 checks.
+# Both prior step-100 diagnostic failures remain part of the evidence.
+grid: pilot_d2_long
+role: pilot
+base_config: configs/base.yaml
+order: seed-major
+axes:
+  verifier: [gold]
+  seed: [104]
+overrides:
+  grpo.steps: 300
+eval_args: [--gpu-memory-utilization, "0.60", --step0-cache, runs/_step0_cache]

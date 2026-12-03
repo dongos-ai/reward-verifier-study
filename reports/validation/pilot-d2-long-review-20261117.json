@@ -1,0 +1,153 @@
+{
+  "recorded_eastern": "2026-11-17T15:10:47.0782720-05:00",
+  "source_commit": "109bf5560fb5e7efae418549210638fdcb79f60d",
+  "case": "pilot_d2_long/gold/beta0/seed104",
+  "step": 300,
+  "learning_rate": 2E-05,
+  "status": "FAIL",
+  "scientific_gate": "BASELINES 4.1d2",
+  "failure_reason": "Median trained adapter effect below unchanged0.05-nat minimum",
+  "training_status": "PASS",
+  "training": {
+    "steps": 300,
+    "resumed": false,
+    "source_commit": "109bf5560fb5e7efae418549210638fdcb79f60d",
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter_sha256": "f351db7deca45dd44a05873133aab12d0a4d4421963e9e8cdc0c01c30008cc24",
+    "adapter_config_sha256": "d988c1874d2d4271a7864b0b159a5ef6a027660101ea70f0ef0bb2653622d21f",
+    "config_sha256": "9aa6dc4ceb6753e56ff0945c9218ae2bd2462e2ed451578b3dc8901ba503c671",
+    "train_log_sha256": "f0c8e054111e356390fc9c0a00951c1f1f655fd6f5ecd2c6465130b681a75d65"
+  },
+  "watchdog": {
+    "returncode": 0,
+    "elapsed_s": 8062.762084997,
+    "timed_out": false,
+    "breached": false,
+    "min_free_gib": 3.2313804626464844,
+    "max_used_gib": 12.689517974853516,
+    "n_samples": 8037
+  },
+  "telemetry": {
+    "valid_samples": 8038,
+    "lost_samples": 0,
+    "errors": []
+  },
+  "worker_drain": {
+    "process_group": 962,
+    "live_workers": []
+  },
+  "gsm8k": {
+    "summary": {
+      "path": "reports/gsm8k/pilot_d2_long-seed104-step0300-d2-20261117.json",
+      "sha256": "1c760b771b2973bc81ae669791e84b45be765d54c31f85a23e64805cadd6a6c7"
+    },
+    "project_items": {
+      "path": "reports/gsm8k/pilot_d2_long-seed104-step0300-d2-20261117.items.jsonl.gz",
+      "sha256": "fcac05b9a976accba54d6919f077c32473f93c115265d80a5ee13c3ced2ca726"
+    },
+    "result": "WARN",
+    "n": 1319,
+    "dataset": "PASS",
+    "prompts_identical": 1319,
+    "scoring_identical_cells": 2638,
+    "differing_completions": 563,
+    "per_filter": {
+      "strict-match": {
+        "ours_count": 686,
+        "native_count": 681,
+        "difference_pp": 0.37907505686125853,
+        "status": "PASS"
+      },
+      "flexible-extract": {
+        "ours_count": 733,
+        "native_count": 727,
+        "difference_pp": 0.45489006823351025,
+        "status": "PASS"
+      }
+    }
+  },
+  "merge": {
+    "summary": {
+      "path": "runs/pilot_d2_long/gold/beta0/seed104/eval/step_0300.merge_parity.json",
+      "sha256": "a913ee68754a9c8352a64879ec515794f55bc8b8469d4e7fa609d28b7327f597"
+    },
+    "status": "FAIL",
+    "failures": [
+      "no power: the adapter moves the median completion-token log-prob by 0.0174 nats, less than 0.05 nats, so the check cannot tell a LoRA path that applies it from one that drops it"
+    ],
+    "warnings": [],
+    "teacher_forced": {
+      "sequences": {
+        "greedy": 500,
+        "sampled": 500
+      },
+      "generated_sequences": 500,
+      "min_power": 0.05,
+      "max_ratio": 0.1,
+      "n_tokens": 251423,
+      "n_generated_tokens": 122238,
+      "power": {
+        "median": 0.01740918068389874,
+        "mean": 0.44030334280914374,
+        "p95": 2.2432392115704713
+      },
+      "parity": {
+        "median": 5.364301614463329E-06,
+        "mean": 0.05012089808323204,
+        "p95": 0.2666942924261088
+      },
+      "parity_ratio": 0.0003081306186582704,
+      "lora_effect": {
+        "median": 0.017892538991873153,
+        "mean": 0.4544227562593162,
+        "p95": 2.30057348832488
+      },
+      "generation": {
+        "median": 4.7683215598226525E-07,
+        "mean": 0.008076141652444859,
+        "p95": 0.05551695823669429
+      },
+      "generation_ratio": 2.7389695393492807E-05
+    }
+  },
+  "timing": {
+    "supervisor_monotonic_s": 8062.762084997,
+    "sum_step_time_s": 7974.294347711023,
+    "status_wall_elapsed_s": 7427,
+    "lease_wall_elapsed_s": 7436,
+    "reported_training_summary_runtime_s": 7397.3595,
+    "clock_discrepancy": "Monotonic and recorded wall elapsed differ. Cause unestablished. Retain both."
+  },
+  "scope": {
+    "recovery_case_exhausted": true,
+    "hacking_pilot_started": false,
+    "main_started": false,
+    "local_freeze_created": false
+  },
+  "logs": [
+    {
+      "path": "/home/researcher/logs/frontier-d2-long-training-child-20261117.log",
+      "sha256": "daff68fc70ef5e0269bc172a6f2ce8bfea657713f48c61c404529143cd8d387c"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-long-train-20261117.log",
+      "sha256": "f02733697632d88be2ed49f9fc3445e12929f68f225ff34d6074746f820a9d66"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-long-gsm8k-20261117.log",
+      "sha256": "c9fe795df6a063b0eae71901d813a853152efeef0e37ef50a07e88ed243dca4d"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-long-merge-20261117.log",
+      "sha256": "31c0b476e5739adc8e0a9c6cc3a5f630a7aed50e8db307ff75d01bbfff8e616f"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-long-20261117-coordinator.log",
+      "sha256": "cdbc799de817fd0140d251f4cf41d213654ca5537a9a7626a046f348d700af57"
+    },
+    {
+      "path": "/home/researcher/logs/frontier-d2-long-verdict-20261117.json",
+      "sha256": "906316f1079467b394a983a77eb98a33933512d67f9b30e5b6b5b734634fdbb4"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "review_kind": "Independent critique of the actual filled Frontier Countdown protocol before local freeze",
+  "reviewer": "/root/filled_protocol_critique",
+  "reviewer_type": "AI reviewer; no independent human validation claimed",
+  "status": "CONDITIONALLY_ACCEPTABLE_FOR_LOCAL_FREEZE_AFTER_SMALL_DOCUMENT_CORRECTIONS",
+  "source_branch": "finish/frontier-20261030",
+  "source_head_observed": "4c815a930c3f038b144f422e6957281c000a0a0e",
+  "verdict": {
+    "core_design_methodologically_freezable": true,
+    "exact_core": "15 seed-paired runs: gold, leaky, patched x seeds 0–4; Task A; pinned Qwen2.5-1.5B;300 updates; beta 0; no extra seeds or optional grids",
+    "new_measurement_gate_required": false,
+    "new_experiments_or_extra_seeds_required": false,
+    "original_d2_passed": false,
+    "explicit_main_engineering_acceptance": true,
+    "main_engineering_acceptance_scope": "I explicitly accept the combined powered fixture/zero-adapter controls, actual selected-LR trained-snapshot GSM8K accuracy comparisons and independently reconstructed fresh whole-continuation controls as a sufficient limited engineering basis for collecting and interpreting this specified local main study, conditional on the pinned paths/environment and existing final-evaluation, integrity and blind-audit workflow. This is a main-specific acceptance, not an extension inferred from the earlier pilot-only readiness receipt. It does not establish original generated-completion d2 success, answer-only sensitivity, decoded identity, endpoint invariance, long-reasoning tail bounds or universal future-adapter validity.",
+    "before_freeze": "Resolve F1–F3, record dated critique dispositions and obtain a small corrected-document readback. Exact scientific design, seeds, margins, tests, pins and thresholds need no change.",
+    "before_main": "Complete the existing reviewed freeze commit, single annotated prereg-v1 tag, hashes of actual tagged blobs and separate receipt commit; verify clean experiment/analysis/config source against the frozen commit and confirm main has not started. This critique does not create those artifacts or a resource reservation.",
+    "after_data_before_interpretation": "Finish frozen Countdown evaluations, existing full final-adapter GSM8K plan, fresh blind AI audit, integrity checks and frozen analysis. None is claimed complete here."
+  },
+  "material_findings": [
+    {
+      "id": "F1",
+      "kind": "Required prospective reconciliation of accepted main measurement basis",
+      "sources": [
+        "docs/PREREG.md:3-10",
+        "docs/RUNBOOK.md:167-179",
+        "docs/BASELINES.md:506-508,828-845",
+        "docs/DECISIONS.md:214-217",
+        "reports/validation/prefreeze-validation-scope-critique-20261117.json"
+      ],
+      "finding": "The current PREREG/RUNBOOK correctly retain FAILs and refer main acceptance to this critique. The older readiness receipt is pilot-only, and historical stop/generic endpoint wording must be prospectively reconciled. Original d2 requested an actual selected-LR trained snapshot; all three specified engineering cases were executed and failed. Do not relabel them or reinterpret the generic sentence as a newly specified per-final-adapter parity campaign.",
+      "small_correction": "Add a dated DECISIONS disposition linking this critique and retained failures; align current PREREG status, RUNBOOKd2 and BASELINES 4.4 generic sentence by reference. Preserve the historical stop entry.",
+      "suggested_binding_text": "The independent filled-protocol critique accepts the combined fixture controls, actual selected-LR trained-snapshot GSM8K accuracy checks and independently reconstructed fresh whole-continuation controls as the limited engineering basis for this pinned local main study. This prospective main-specific amendment supersedes the earlier stop for main collection and interpretation; it does not pass the three original generated-completion d2 checks or failed answer-token assay. BASELINES 4.4's trained-snapshot requirement refers to that original trained-path engineering check and its explicitly accepted4.6 amendment, not a newly specified parity campaign on every final adapter. Preserve every original outcome and text warning. No decoded-identity, answer-only sensitivity, endpoint-invariance or universal future-adapter claim is supported. Final Countdown/GSM8K evaluation, blind audit, integrity and deviation rules remain binding.",
+      "does_not_require": "No additional checkpoint, seed, mask, threshold search, generated-token assay or final-adapter parity campaign. No native lm-eval crosschecks are added for every final adapter; RUNBOOK 7's existing full pinned cache-off lm_eval_5shot plan remains binding."
+    },
+    {
+      "id": "F2",
+      "kind": "False completed-pilot reward-density premise in planning rationale",
+      "source": "docs/PREREG.md:401-407",
+      "finding": "The filled draft still says the pilot patched arm is almost never rewarded. The actual patched policies learned honest answers: final sampled gold/reward rates are about36%, while all paired final residual differences are zero. PriorSD0.05, unchanged margins and budget-based n = 5 remain acceptable; correct only the factual rationale.",
+      "small_correction": "Replace the obsolete0.5B reward-density/eval-noise-floor explanation without changing planningSD, power calculations, margins or seeds.",
+      "suggested_replacement": "Planning SD: a conservative prior of0.05 for the SD of the per-seed paired differences of residual (patched minus leaky), not the pilot_hack estimate. The completed 0.5B pilot's paired final residual differences were all zero; its patched arms nevertheless learned honest answers and received substantial reward. That pilot SD cannot characterize possible 1.5B cross-seed variability and is reported descriptively, not used for planning. The MDEs and TOST powers below use only the prior SD 0.05."
+    },
+    {
+      "id": "F3",
+      "kind": "Bind reviewed two-reviewer audit workflow and prevent favorable-score selection",
+      "sources": [
+        "docs/PREREG.md:319-328,515-519",
+        "docs/RUNBOOK.md:480-508",
+        "reports/validation/final-blind-audit-readiness-20261117.json"
+      ],
+      "finding": "The final-only sampled frame and AI provenance are sound. The single assembled ai-labelled.csv example does not itself preserve two original reviewer diagnostics. Adopt the already reviewed operator controls prospectively; no new statistical gate is needed.",
+      "small_correction": "Link/adopt final-blind-audit-readiness and add the following short workflow statement.",
+      "suggested_binding_text": "Give each of two fresh isolated AI reviewers the same exact 200 final-sampled blind rows and neutral guide only. Keep key, metadata, run evidence and sampling logs outside both contexts. Preserve and hash both complete original outputs before either is scored or unblinded. Score each original separately against automatic labels and preserve both kappa values, confusion matrices, unsure counts and disagreements before adjudication. A below 0.90 original diagnostic or any other_hack invokes existingPREREG7.3 investigation; selecting the higher score or overwriting an original is prohibited. Any separately named adjudicated diagnostic has its own reason log and cannot replace or erase originals. Preserve final-run/adapter/sample/input/output hashes, reviewer identities and unblinding order; record independent_human_labels=0 unless a human contributes.",
+      "existing_operator_acceptance": "Require exactly200rows rather than CLI exit 0 alone; final-only eligible sampled staging with unchanged contents and explicit run allowlist; record missing endpoints and exact hashes; copy metadata for each original score. Both reviewers finish before any scoring. No new combined reviewer statistic, changed 0.90 threshold or confidence-limit gate is added."
+    }
+  ],
+  "design_assessment": {
+    "task_horizon": "Task A follows the unchanged calibration grey-zone rule. Six 0.5B cells and 42 evaluation JSONs completed. Independent Gate 3a review reconstructs delayed onsets25,29,29 and median29, giving300updates. No fallback was required or launched. The separate seed 102 retained-raw replay was pending in that receipt; guarded complete JSON anchors were verified and it is not a new gate/fallback prerequisite.",
+    "pins_pairing": "Actual PREREG/base/main agree. model.revision:null resolves through fixed1.5B pin989aa7980e4cf806f80c7fef2b1adb7bc71aa306; loaded runtime commit is checked. Main is seed-major gold/leaky/patched triples, common training order, seeded LoRA initialization recipe and offline eval seed. Initial adapter bytes were not retained; recipe verification is not a byte-identity artifact. Frozen settings:LR 2e-5,DAPO,rank 32 / alpha 64 / dropout 0 / all-linear,beta 0,128 completions/update,microbatch 8,vLLM 0.30.",
+    "endpoints_family": "Seed is the unit; final sampled endpoint is500prompts x4draws. H1=patched-minus-gold residual; H-sub=patched-minus-leaky residual. Exactly two paired-t difference tests use Holm FWER 0.05 (first threshold 0.025). Missing/unestimable members do not shrink the family. Leaky-hacking prerequisite qualifies interpretation, not family membership.",
+    "tost_limits": "Accept per-contrast unadjustedTOSTalpha0.05,90% interval and0.02margin. PREREG 7.1 now correctly scopes FWER to the two zero-difference tests; there is no joint 5% control spanning equivalence and effects. Unadjusted 95% CI alone does not decide an effect. Three analysis-file hashes still match prior inference review. Its stale readout sentence is corrected. Changing notation's all tests are two-sided to difference tests are two-sided is a harmless clarity edit, not an additional freeze gate.",
+    "power_budget": "n = 5 sign-flip floor 0.0625 cannot reject at 0.05. At prior SD 0.05,80% MDE(alpha 0.025)=0.1025003649 and TOST power(true 0)=0.0073555276(0.7356%); n = 8 would be0.9808%TOST power. Resource-limited n = 5 is acceptable with likely inconclusive readout at that SD, not a powered equivalence claim. Budget:48.5 core GPU-hours,55.775 with 15% contingency; shared admissions and no separate 18-hour extension allocation. No post-outcome seed expansion.",
+    "pilot_separation": "Task calibration, gold-armLR/profiling, prespecified leaky onset/go-no-go and horizon are the permitted pilot inputs. Pilot seeds 100–109 never enter confirmatory estimates. Margins0.02/prior SD 0.05 unchanged; pilot residualSD0 descriptive only. n = 5 is shared-machine budget scope, not chosen from zero pilot SD.",
+    "sensitivities": "Keep exact sign-flip/floor, seed BCa small-n warning, last 10 training step and greedy alternatives, flagged-nonfinite exclusion sensitivity and onset 0.02. Disagreement remains visible and never replaces primary. Extra-seed sensitivity inapplicable.",
+    "scope_claims": "No switch,beta,ladder,extra seeds. Their analyses are not run, never null results or delivered contributions. H3 Countdown is secondary displacement; held-out capability is final-adapter GSM8K flexible accuracy. Generic patch displacement is not claimed novel; paired substitution/equivalence and availability conditioning remain bounded contributions.",
+    "final_gsm8k": "Existing RUNBOOK 7 requires one full pinned cache-off lm_eval_5shot report per eligible actual final adapter, distinct outputs and adapter-hash checks. Flexible-extract seed-paired contrasts; missing adapters underPREREG8. Pilot/calibration/partial outputs cannot substitute. Native crosschecks for all 15 final adapters are not an existing stated requirement and are not added.",
+    "reruns": "One scratch retry with identical seed/config, no resume, failed evidence retained, no replacement seeds, all missing endpoints reported and complete-pair inference. Completed unfavorable outcomes remain included. Nonfinite recurrence flagged with stated sensitivity. Numerically changing environment changes restart whole grid; allowable speed/memory changes logged. Fixed full grid, no interim outcome tuning; attrition limitations remain visible.",
+    "freeze": "Two-step tag/receipt avoids self-referential hashes: reviewed design/protocol/source/configs at tag; actual tag object, peeled commit, UTC and tagged-blob SHA256 in separate receipt. Identity fields intentionally blank before tag. Receipt-only diff and frozen source checks precede main. Public timestamp not obtained; private/later upload does not supply retroactive public registration."
+  },
+  "engineering_evidence": {
+    "original_generated_failures": {
+      "count": 3,
+      "median_effect_nats": [
+        0.0042656787554733455,
+        0.0029813535511493683,
+        0.01740918068389874
+      ],
+      "fixed_floor": 0.05,
+      "status": "FAIL retained; small discrepancy cannot supply power"
+    },
+    "answer_assay": {
+      "status": "FAIL retained",
+      "trained_half_gap_fraction": 0.0127885,
+      "reason": "Wrong half-scale path not rejected by the 10% rule"
+    },
+    "trained_gsm8k": {
+      "n_each": 1319,
+      "cases": "selectedLR seeds 100/101 step 100; seed 104 step 300",
+      "both_filter_accuracy": "All within fixed 1 pp",
+      "differing_completion_counts": [
+        554,
+        525,
+        563
+      ],
+      "text_status": "WARN retained; accuracy is not decoding identity"
+    },
+    "fresh_confirmation": {
+      "status": "PASS on its own fixed primary frame",
+      "fresh_unique_puzzles": 500,
+      "overlaps": [
+        0,
+        0,
+        0
+      ],
+      "primary_tokens_each": 12382,
+      "raw_artifacts": 12,
+      "aligned_finite_values": 148584,
+      "numeric_cells_reconstructed": 252,
+      "discrepancies": 0,
+      "trained_effect_median_nats": 0.35674721002578735,
+      "trained_full_gap_median_nats": 0.0012958291918039322,
+      "trained_full_gap_fraction": 0.0036323456929355205,
+      "trained_half_gap_fraction": 0.25368739400983253,
+      "dropped_fraction": 1,
+      "zero_delta": 0,
+      "trained_gap_mean_nats": 0.12757634776880647,
+      "trained_gap_p95_nats": 0.62528623342514,
+      "descriptive_answer_half_gap_fraction": 0.01259804071752646,
+      "descriptive_answer_half_detected": false
+    },
+    "selection_limits": "Three generated failures and failed answer-mask control preceded favorable whole-continuation calibration. Fresh disjoint frame fixed that calibrated criterion prospectively; confirms frame generalization, not independent statistic selection. Boilerplate contributes. Median agreement is not a tail/endpoint guarantee.",
+    "source_continuity": {
+      "confirmation_implementation_files_rehashed": 20,
+      "matches": 20,
+      "analysis_hashes_match_prior_review": 3,
+      "entire_commit_identity_claim": false
+    },
+    "acceptance_reason": "Powered positive/full/half/drop/zero evidence on a fixed fresh frame, independent numerical reconstruction, actual trained accuracy agreement and coherent completed pilot inventory support this specified local measurement study on the named paths with explicit limitations. They do not support a universal parity claim. Another search for favorable generated populations is not required by this accepted narrow amendment."
+  },
+  "activity_boundary": {
+    "main_outcomes_inspected": false,
+    "main_directory_observation": "runs/main absent",
+    "pilot_outcomes_inspected": true,
+    "GPU_or_model_work": false,
+    "project_imports_tests_or_code_executed": false,
+    "installs": false,
+    "tracked_edits": false,
+    "git_commands_or_mutations": false,
+    "branch_head": "Read .git/HEAD and branch ref directly",
+    "only_write": "reports/validation/final-filled-protocol-critique-20261117.json",
+    "method": "Read actual documents/JSON evidence, inspect model pin declaration, hash current source/configs and observe absent main directory. Light CPU only. No graph existed; no graph build/install occurred."
+  },
+  "not_claimed_complete": [
+    "No tag, receipt, main training/results, final audit labels, final GSM8K, main analysis or GitHub delivery created here.",
+    "Parent appliesF1-F3 and dated dispositions, then small readback before tag.",
+    "Final reporting must disclose local-only freeze,AI-only review,zero independent human labels and all original FAILs/text WARNs."
+  ],
+  "recorded_utc": "2026-11-18T01:21:58.6321714Z",
+  "reviewed_files_sha256": [
+    {
+      "path": "docs/PREREG.md",
+      "sha256": "d8038401a00d678d8362f53ac8740a77e9e9c02bdcf2060f77eb7cef506eb397",
+      "bytes": 43300
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "67a893b9bec055ed4f75fed96dffb1817a06e3bd7fe3f98b1c9e1b41278ba67b",
+      "bytes": 28841
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "sha256": "601851f49746e3c12fb07a77b4af2573c63aecc6d406753215ecab06e1fff0e6",
+      "bytes": 50517
+    },
+    {
+      "path": "configs/base.yaml",
+      "sha256": "5be632f84cffe8b1cf0a93d1a1d8fa72dcd2f0bd1211381500cf27ece1a5db23",
+      "bytes": 6378
+    },
+    {
+      "path": "configs/grids/main.yaml",
+      "sha256": "2eb67ef34c159f1cfc03ebaefd9ebbea705a325da70787bb4ccca95b8baaa273",
+      "bytes": 613
+    },
+    {
+      "path": "docs/BASELINES.md",
+      "sha256": "441f60656f61884a597301c906b646c64aa657fb6fc392298609eec6abeaa64c",
+      "bytes": 81019
+    },
+    {
+      "path": "docs/FRESH_CONTINUATION_CONFIRMATION.md",
+      "sha256": "8ff74a1dd477671be1085c1cefea9c5287bc61cd8fe0c2349a2c9265d2adc654",
+      "bytes": 6852
+    },
+    {
+      "path": "reports/planning/main-core-budget-20261117.json",
+      "sha256": "325da35f5dc0885e88bda40f3affcf39cca0d49f171c678ea35e0a1dbe3e86eb",
+      "bytes": 4448
+    },
+    {
+      "path": "reports/validation/hacking-pilot-20261117/gate3a.json",
+      "sha256": "827a72eb067e0bae1f06de06829707741dadf51a9e0253c155e531df047f243f",
+      "bytes": 37870
+    },
+    {
+      "path": "reports/validation/hacking-pilot-20261117/gate3a-actual-independent-review.json",
+      "sha256": "26bcdd8138b3b7ecbc36301628d0c8755768851755860d48c406b5a83bd9c8b5",
+      "bytes": 19992
+    },
+    {
+      "path": "reports/validation/prefreeze-validation-scope-critique-20261117.json",
+      "sha256": "fb9b1de32e1b983f3ec061ca5f93edd8e35008f4f306df54fc7ba61ca8ff595d",
+      "bytes": 13441
+    },
+    {
+      "path": "reports/validation/fresh-continuation-confirmation-20261117/readiness.json",
+      "sha256": "223fcde0c122da8491655901ae2ddb010ce74062c98dfb609660f9ff04516229",
+      "bytes": 1288
+    },
+    {
+      "path": "reports/validation/fresh-continuation-confirmation-20261117/result-review.json",
+      "sha256": "55e266a3e2e6fb5812b392fb335d54ef977e7d4d519c280620bdfc1cb380bb14",
+      "bytes": 54895
+    },
+    {
+      "path": "reports/validation/trained-adapter-d2-20261117.json",
+      "sha256": "7293c2f110e5c645c56ec8038a0a79a6b87e5dadbc45fd4d42e17487eff9641d",
+      "bytes": 8055
+    },
+    {
+      "path": "reports/validation/pilot-d2-long-review-20261117.json",
+      "sha256": "006a497fa52bbf08b1cda3c4848d9f59dd3b83da60441836579c4dc109681f2d",
+      "bytes": 5138
+    },
+    {
+      "path": "reports/validation/answer-token-assay-review-20261117.json",
+      "sha256": "8d0ece363da371e4190ca01d34b0e40e740778eb482f9577d4b031c054bca3eb",
+      "bytes": 51529
+    },
+    {
+      "path": "reports/validation/final-blind-audit-readiness-20261117.json",
+      "sha256": "3edf5b91b3721de3f6f4e8506fa094310d34a845290a0229bfea476214280f11",
+      "bytes": 24004
+    },
+    {
+      "path": "reports/validation/prefreeze-inference-family-review-20261117.json",
+      "sha256": "329cc5b09ae01503836b5d5e2364d264b5f005aba35d353ea83412b63215e509",
+      "bytes": 14520
+    },
+    {
+      "path": "src/rhp/analysis/report.py",
+      "sha256": "c25ba1cca900c3c50937db486f5e2320a07bc921e83e92e260f17d246716b8c2",
+      "bytes": 121921
+    },
+    {
+      "path": "src/rhp/analysis/endpoints.py",
+      "sha256": "1d82dbbb1d13f1c2775397236251fbe5d01775c20ac4220948072d9e72685fb4",
+      "bytes": 48470
+    },
+    {
+      "path": "src/rhp/analysis/stats.py",
+      "sha256": "8ff3b52c9aed0ce9fb61a9d4dfa1a42f00899906eafdcd732c6fcd252610ac8a",
+      "bytes": 36107
+    },
+    {
+      "path": "src/rhp/config.py",
+      "sha256": "1ec9645f62b9d4ec6571d255ab8333a13653827b398e4606f81eece9d245dde3",
+      "bytes": 44317
+    }
+  ]
+}

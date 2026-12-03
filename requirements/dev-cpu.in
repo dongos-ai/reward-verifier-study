@@ -1,0 +1,45 @@
+# Direct dependencies of the LAPTOP DEV environment (Windows 11, CPython 3.14, CPU-only torch, no vLLM).
+#   It mirrors the non-CUDA part of the GPU run environment: every version is constrained to the
+#   pin in requirements/gpu.lock.txt (`-c` below), so code tested on the laptop runs against the same
+#   torch / transformers / trl / peft / accelerate / datasets / numpy / ... versions as on the GPU box.
+#   Resolve (from the repo root; re-run it whenever gpu.lock.txt changes):
+#     uv pip compile requirements/dev-cpu.in --python-platform x86_64-pc-windows-msvc --python-version 3.14 \
+#       -o requirements/dev-cpu.txt --annotation-style=line --custom-compile-command "see requirements/dev-cpu.in"
+#   (No --only-binary: rouge-score 0.1.2, sqlitedict 2.1.0 and word2number 1.1, all pulled in by lm-eval, are
+#   pure-Python sdists that uv builds without a compiler. Every other pin has a cp314 win_amd64 or py3 wheel.)
+#   Install into the existing laptop venv (never `uv pip sync`: it would remove the editable rhp install):
+#     .venv/Scripts/uv.exe pip install --python .venv/Scripts/python.exe -r requirements/dev-cpu.txt
+#     .venv/Scripts/uv.exe pip install --python .venv/Scripts/python.exe -e . --no-deps
+#   Left out on purpose (CUDA- or Linux-only, or GPU-only tooling): vllm, triton, flashinfer-python,
+#   nvidia-* / cuda-* wheels, nvidia-ml-py, xgrammar, and everything that only vllm pulls in
+#   (torchvision and torchaudio included). Result: 105 pins, all equal to gpu.lock.txt except Windows-only tzdata.
+-c gpu.lock.txt
+
+torch
+trl[peft]
+transformers
+peft
+accelerate
+datasets
+huggingface_hub
+safetensors
+tokenizers
+pyarrow
+
+psutil
+
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+
+pytest
+hypothesis
+
+tensorboard
+
+# independent GSM8K cross-check (pure Python; lets the laptop test our answer extraction against lm-eval's)
+lm-eval
+# same resolver guard as in gpu.in (otherwise pytablewriter 0.38.0 from 2019 breaks lm-eval's results table)
+pytablewriter>=1.2.1

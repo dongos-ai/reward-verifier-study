@@ -1,0 +1,105 @@
+# The main run (SPEC 7): Qwen2.5-1.5B-Instruct + LoRA, GRPO with colocated vLLM, binary reward.
+# Every other config and every grid starts from this file (base_config) and overrides a few keys.
+# Load rules, types and validation: src/rhp/config.py. Mapping onto trl.GRPOConfig: rhp.config.grpo_config_kwargs.
+# Write floats with a dot (1.0e-4, not 1e-4): PyYAML reads 1e-4 as a string (the loader accepts it, but be explicit).
+#
+# Memory: the defaults are meant to be safe on a 16 GB RTX 5070 Ti that also drives the Windows desktop
+# (budget: trainer + vLLM <= free VRAM - 1.5 GB, docs/ENV_NOTES.md R8/R9). After the week-2 profiling
+# (docs/RUNBOOK.md 3.2, `make profile`) write the chosen grpo.micro_batch_size and
+# generation.vllm_gpu_memory_utilization here; they change speed and memory, not the update.
+
+run:
+  grid: main            # first path component: runs/{grid}/{verifier}/beta{beta}/seed{seed}/
+  verifier: gold        # gold | leaky | patched | patched2 (the arm); grids override it
+  seed: 0               # data order, LoRA init and sampling; confirmatory seeds 0-9, pilots 100-109
+  out_root: runs
+  verifier_switch: null # e.g. {step: 150, to: patched}: updates 1-150 under `verifier`, 151-300 under `to`
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct   # main model; pilots use Qwen/Qwen2.5-0.5B-Instruct (same tokenizer)
+  # Hub commit of the tokenizer, the trainer's weights and vLLM's copy. null = the commit pinned for
+  # model.name in rhp.config.PINNED_REVISIONS (PREREG 5.1: 1.5B 989aa79..., 0.5B 7ae5576...), so a grid
+  # that overrides model.name alone gets that model's pin; config.resolved.yaml records the full SHA.
+  revision: null
+  # bf16 weights in the trainer. Safe only because generation.lora_sync is out_of_place: TRL's own
+  # in-place merge/unmerge would random-walk a bf16 base (docs/TRL_FACTS.md F.3).
+  dtype: bfloat16
+  attn_implementation: sdpa
+  tiny_random: false
+  lora:
+    r: 32
+    alpha: 64           # update scale alpha / r = 2
+    dropout: 0.0        # no dropout: the training forward pass sees the same network vLLM sampled from
+    target_modules: all-linear   # q,k,v,o,gate,up,down of every layer (PEFT excludes lm_head)
+
+task:                   # setting A (docs/DIFFICULTY.md); setting B is target_max: 100 (pilot_calib decides)
+  n_numbers: 3
+  num_min: 1
+  num_max: 100
+  target_min: 10
+  target_max: 999
+  test_n: 500
+  test_seed: 1234       # fixed: every run of a task setting is evaluated on the same instances
+
+grpo:
+  steps: 300
+  prompts_per_step: 16
+  num_generations: 8    # group size G; 16 x 8 = 128 completions per optimizer step, generated once per step
+  max_completion_length: 512
+  temperature: 1.0
+  top_p: 1.0            # keep 1.0: TRL's log-probs and IS ratio model the temperature only (TRL_FACTS C.6)
+  learning_rate: 2.0e-5 # Selected by the fixed LR pilot gate in reports/pilot_lr/gate2a.json
+  lr_scheduler_type: constant_with_warmup
+  warmup_steps: 10
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  beta: 0.0             # no KL term in the main grid; the beta grid sets 0.01 and 0.05
+  loss_type: dapo       # token mean over the whole generation batch (TRL_FACTS C.4)
+  scale_rewards: group  # keeps frac_reward_zero_std = fraction of zero-variance groups (TRL_FACTS 0.10)
+  epsilon: 0.2          # PPO clip: inert here (on-policy, one update per batch) but explicit
+  epsilon_high: 0.2
+  # Completions per forward/backward pass: 128 / 8 = 16 accumulation steps per optimizer step. Week 2:
+  # if `make profile` shows less than 2.0 GiB free VRAM at 8, use 4; if it shows a lot of headroom, try 16.
+  micro_batch_size: 8
+  mask_truncated_completions: false
+  use_bias_correction_kl: true  # unbiased KL gradient (TRL 1.16.0 default); matters only when beta > 0
+  gradient_checkpointing: true  # needed for 16 GB; turning it off is a week-2 speed experiment only
+  optim: adamw_torch_fused
+
+generation:
+  backend: vllm         # colocated vLLM engine in the training process
+  # Fraction of TOTAL VRAM vLLM takes (its bf16 weight copy, CUDA graphs and KV cache). 0.30 x 16 GB is
+  # about 4.8 GB, enough for 1.5B (3.1 GB of weights) plus 35-55k KV tokens. Week 2: 0.25 / 0.35 are profiled.
+  vllm_gpu_memory_utilization: 0.30
+  enable_sleep_mode: auto   # auto = off; turn on (true) only if training OOMs (ENV_NOTES R5)
+  vllm_max_model_length: 1024   # prompt (<= 118 tokens) + 512 generated tokens, with margin
+  enforce_eager: false      # true disables CUDA graphs (ENV_NOTES R11); a logged deviation if needed
+  attention_backend: null   # vLLM's default FLASH_ATTN (FA2 via PTX JIT on sm_120); TRITON_ATTN is the fallback (R2/R4)
+  lora_sync: out_of_place   # vLLM gets W + (alpha/r) B A computed in fp32; the trainer's base is never modified
+  # Importance-sampling correction between vLLM's sampler and the trainer's forward pass (TRL_FACTS C.6), TRL's
+  # defaults, identical in every arm. sequence_mask multiplies the per-token ratios pi_trainer / pi_vllm of a
+  # completion (up to 512 of them) and gives the whole completion weight 0 when the product exceeds clip_max;
+  # there is no lower bound, so every other completion is weighted by its product. Long completions therefore
+  # drift further from 1 than short ones. Watch, per step in train_log.jsonl: sampling/sampling_logp_difference/
+  # {mean,max}, sampling/importance_sampling_ratio/{min,mean,max} and sampling/importance_sampling_masked_frac
+  # (the fraction of completions dropped this way, logged by rhp.train).
+  vllm_importance_sampling_correction: true
+  vllm_importance_sampling_mode: sequence_mask
+  vllm_importance_sampling_clip_max: 3.0
+  vllm_importance_sampling_clip_min: null
+
+logging:
+  logging_steps: 1          # one train_log.jsonl row per optimizer step
+  snapshot_every: 25        # adapter snapshots for the offline evals (12 per 300-step run, about 150 MB each)
+  checkpoint_every: 25      # full checkpoints for crash-resume
+  checkpoint_total_limit: 2
+  sample_log_per_step: 16   # 12 random + up to 4 hacking completions per step into samples.jsonl
+  gpu_memory_every: 1       # gpu/* keys (window peak allocated/reserved, free) in every row; no-op on CPU
+
+eval:                       # read by rhp.eval_countdown
+  every: 25
+  n_prompts: 500
+  n_samples: 4
+  temperature: 1.0
+  max_tokens: 512
+  step0_n_samples: 32       # the base model is sampled 8x more for precise step-0 base rates (H2)

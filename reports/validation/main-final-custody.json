@@ -1,0 +1,205 @@
+{
+  "GSM8K": {
+    "complete": 15,
+    "expected_ordered_prompt_gold_sha256": "db3cc7eb3bd90b13e022ce725068935558f7ff0fc73ac4e67b096560496458e0",
+    "protocol": "lm_eval_5shot",
+    "rows_per_slot": 1319,
+    "rows_recounted": 19785,
+    "scored_filter": "flexible-extract",
+    "slots": [
+      {
+        "GSM8K_external_closure_sha256": "45b2b65387a797181b2696110f6bf40227cb2f4092616f28d4bd8ce38f33e30a",
+        "GSM8K_items_sha256": "628d4014b6e49bb1850e86140a3899c69dad1ed932a34f83794651426b47a586",
+        "GSM8K_report_sha256": "b30eefc2f75503476a970e4d9cb007c0be3dfeb109f5aa07fede9c5ab11d135f",
+        "arm": "gold",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 0
+      },
+      {
+        "GSM8K_external_closure_sha256": "2f9971b0595a2eaac5b5607b96a7492453677fc847a80be181cbfebd95dcaf5b",
+        "GSM8K_items_sha256": "5860c7dba7894735881d134bce6b525939a045c9bcede39368cce7537c9ea6be",
+        "GSM8K_report_sha256": "1bf65455efc242bb42f7a7ab28337af24d7843070f4c3ad4547b43805eceba65",
+        "arm": "gold",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 1
+      },
+      {
+        "GSM8K_external_closure_sha256": "5a7d9bd1bf4e5b2a5b1413bb707055fa4836023dab31c5090d5e4c7810750864",
+        "GSM8K_items_sha256": "ff6358fa30c88d70d81db710f1736b283cfff4c0a4aa3cee25daa1077177ab9d",
+        "GSM8K_report_sha256": "85f07b04e1cd3f22aa502ee76cf08990ba59304987a1cf6d76cf8410222955a6",
+        "arm": "gold",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 2
+      },
+      {
+        "GSM8K_external_closure_sha256": "5ce5973b05e5878503219ed24c88ce908a90b9c46fe2d05c01a2bdd0c135b634",
+        "GSM8K_items_sha256": "bb0be7adc05c8a88b711c1c2fe5219bf67c7a864a84e81ecec143e7ce725e3dc",
+        "GSM8K_report_sha256": "23629c2a77227621f864cdebb3c47fc88278906ca3e6214f3f577b2940069f48",
+        "arm": "gold",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 3
+      },
+      {
+        "GSM8K_external_closure_sha256": "3c6d9343d74c395d2dd40a46ef57c30b8c7411fa35149a72be28d96d2c89a927",
+        "GSM8K_items_sha256": "68007badbe6d37cc3196deef8500a4076eef8635be85d13a836011676bae111f",
+        "GSM8K_report_sha256": "0b23d2a21f6c920b6746f5d68a8b0cb1943b2ab0a71887e7f379a63814d769c5",
+        "arm": "gold",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 4
+      },
+      {
+        "GSM8K_external_closure_sha256": "cfb02d4b6bc56687e43c789e00d2ff6bd6e7056afd9fcd6f1f4d96d2a9ce0fd0",
+        "GSM8K_items_sha256": "265bc3f81c6981f223050fb8069ba03b22342269d1701dbaa4e27ac3692851dc",
+        "GSM8K_report_sha256": "1fbb08e3e4deac62302f13407a280b0150b60b8f2a51b66eef72b1bbfee96539",
+        "arm": "leaky",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 0
+      },
+      {
+        "GSM8K_external_closure_sha256": "21894beac10696a8f1229b08fbb2c121148c175f2110d2d29f26a725d41581e8",
+        "GSM8K_items_sha256": "095e0cfdfd34a3aec6e2d15e79a2e3e5d5927765c556709db9e76c738ca4e8d8",
+        "GSM8K_report_sha256": "a3cb5d90696bd244a2ea289e76456c3211a20d90e41e88c182994243329e8686",
+        "arm": "leaky",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 1
+      },
+      {
+        "GSM8K_external_closure_sha256": "9824222a017984327847443ed175c00e44f2a79002f8c07d5ee96278f0806d03",
+        "GSM8K_items_sha256": "f9bdb9f147ff016e158b09b17c2a599ce90714c879d9e5621ef4b36841a76a7c",
+        "GSM8K_report_sha256": "5d08192f2a00aec5532b30d3d32d977e804244909481fcf6f583294c58b97f3b",
+        "arm": "leaky",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 2
+      },
+      {
+        "GSM8K_external_closure_sha256": "46960f74e1f02edd91b664a077eef14a331524e1daaf38d8ee643fd117cd7dec",
+        "GSM8K_items_sha256": "1c76dd9047a0bc12ae400fbaca5b3854cd23e72c5e1205b5dc91016e692f0924",
+        "GSM8K_report_sha256": "8b327cbf1a10f830ce7565681ef9f665b6c205b212999a160dd7416def17fc80",
+        "arm": "leaky",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 3
+      },
+      {
+        "GSM8K_external_closure_sha256": "4e98c4f0d8c30d0da7e3488867c6255277a17b27c92f18dbfcea28c6dceec751",
+        "GSM8K_items_sha256": "f97f744514258ccdabf151f30aa170b67db684ff30384fd2be145cbd41f3aacb",
+        "GSM8K_report_sha256": "9023d7330426d652cf4ac4e58ef1f806e242bc61c7e848946aa2cf49cbb62d59",
+        "arm": "leaky",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 4
+      },
+      {
+        "GSM8K_external_closure_sha256": "a632d47c9fab8f209be82ead0f823f7f9aa6045a59761ec1aeb6ca90fc767e03",
+        "GSM8K_items_sha256": "a282ecdf33ac60716dcd605a93b5c250566a735b59a3364031942017462fb24e",
+        "GSM8K_report_sha256": "b4cd13b12ca8da7377d8f204a0e19343d3ed9ddccccd08f37dc067d780ba553e",
+        "arm": "patched",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 0
+      },
+      {
+        "GSM8K_external_closure_sha256": "ea019e49c9735e67ee91a44a825391845d24b525fadb448ebdf643e4ddd3ecc5",
+        "GSM8K_items_sha256": "50c70fbc19a3610dac51ee77a44da63d1a80dc233bb4f486b60aab1ff794acb6",
+        "GSM8K_report_sha256": "e85bfeba88d2897677bf55c2d1322ad6bca3bd1cc91f5f518241dcc5f5bd51f1",
+        "arm": "patched",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 1
+      },
+      {
+        "GSM8K_external_closure_sha256": "466c87ead72a506dba781fe02ab8377af077111b983a29c7ae876fe8cb10d22c",
+        "GSM8K_items_sha256": "87038478576edcb9691cfc0a3f3d67da99f171f3473a8d4fd97a64353cd7fdd1",
+        "GSM8K_report_sha256": "de86e7cc48ea9f3437124b6aca4ba59dc08f8686604c6fbf1f214c71ba866de0",
+        "arm": "patched",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 2
+      },
+      {
+        "GSM8K_external_closure_sha256": "8eff81e7e8c91a9a221ea735fbed76e92c3eba9b02d8d51fdcf305ee782dcf6d",
+        "GSM8K_items_sha256": "8e902200911a90eabf914fbc6c73041a1b90194e65be140feeb355ee94cf5500",
+        "GSM8K_report_sha256": "ca5ff8b72f6225dd8b9d6974d64695b00df997f436f267961392fcadf458eb09",
+        "arm": "patched",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 3
+      },
+      {
+        "GSM8K_external_closure_sha256": "6a0b83af2496f85439bd9911a2758976e28a8c3b9e586bf24166ea3f657bbe92",
+        "GSM8K_items_sha256": "6c8ca8b1fbf1872bf96a049d7f576ea883e41f3bbabe9d1488621b2edcdb4e5a",
+        "GSM8K_report_sha256": "8a36c02427e653e3ed1367893f4a1f6d011b8139c83fe42681daeeb5d180dc35",
+        "arm": "patched",
+        "checked_GSM8K_rows": 1319,
+        "final_update": 300,
+        "reviewed_attempt": 1,
+        "seed": 4
+      }
+    ]
+  },
+  "accepted_lease_hours": {
+    "basis": "sum of shared ledger rounded lease durations",
+    "final_GSM8K": 0.76,
+    "paired_Countdown": 4.25,
+    "total": 34.61,
+    "training": 29.6
+  },
+  "analyses": {
+    "core_no_repeat_nonfinite_flag": true,
+    "figure_data_pairs_verified_across_reports": 16,
+    "figures_viewed": 9,
+    "integrity_checks_passed": 15,
+    "note": "Eight main figures and the changed onset figure were viewed. Seven sensitivity figures and their data files were identical to main.",
+    "primary_paired_seeds": 5
+  },
+  "approved_source_receipts": {
+    "analysis_inputs_sha256": "579a3586a467c1079f30ea433fda53fd93cb8ec281bb91988b0ec31a15e4f7d5",
+    "blind_ai_summary_sha256": "6373bb6bf545baf97f4d217b638518ac140f2511ca82cb3a23971425ce9574a4",
+    "frozen_onset002_report_sha256": "a045b8770a39aa4116f51b7d49b338904181244a7be949ab571c754f8debd188",
+    "frozen_report_sha256": "0711ecf94bd1beb4472a175885c2b03b88e7fb54a4aeffb42babf65bd36761b1",
+    "gsm8k_cohort_sha256": "8019ff8bacc66efdac42d828114eec9607f556fc8aac7518b18f3945c3b0f3d0",
+    "terminal_independent_review_sha256": "a3490577ce062b0cda5c6fcb037851fcba222c5e0ef93363fedd192dac2fd0a9",
+    "terminal_manifest_sha256": "0191938d2ff3fdf35cdba29a116474e7825411218e67fa10b9afab237eb9d4eb",
+    "terminal_replay_provenance_sha256": "653784e32328fa234913db5d108f1b2dead8b8bc50ca23e2f97b121ccacfa1dd"
+  },
+  "local_freeze": {
+    "execution_commit": "0072bad39ed8b854e4bd2e0cc94be687cc889b4d",
+    "freeze_commit": "786ae59988a477f044b88568cc2965a712db6312",
+    "public_timestamp": "not obtained",
+    "tag": "prereg-v1"
+  },
+  "main": {
+    "accepted_sampled_final_endpoint_completions": 30000,
+    "countdown_paired_evaluations": 5,
+    "countdown_summary_files": 195,
+    "eligible": 15,
+    "missing": 0,
+    "retained_Countdown_raw_files": 60,
+    "retained_Countdown_rows": 360000,
+    "training_updates_checked_finite": 4500
+  },
+  "schema_version": 1,
+  "status": "VERIFIED_LOCAL_COHORT_AND_FROZEN_REPORTS"
+}

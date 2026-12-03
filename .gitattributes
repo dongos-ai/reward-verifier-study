@@ -1,0 +1,23 @@
+# Authored on Windows, executed in WSL/Linux: force LF so bash scripts never see CRLF.
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.gz binary
+
+# Preserve exact recorded evidence bytes and hashes across Windows and WSL checkouts.
+reports/validation/fresh-continuation-confirmation-20261117/** -text
+reports/validation/hacking-pilot-20261117/** -text
+reports/validation/main-first-dispatch-20261117/** -text
+reports/validation/final-blind-audit-readiness-20261117.json -text
+reports/validation/final-filled-protocol-*-20261117.json -text
+reports/validation/prefreeze-inference-family-review-20261117.json -text
+reports/validation/prefreeze-validation-scope-critique-20261117.json -text

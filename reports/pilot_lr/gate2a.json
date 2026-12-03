@@ -1,0 +1,258 @@
+{
+  "gate": "RUNBOOK 3.1 gate 2a",
+  "runs_root": "runs/pilot_lr",
+  "expected_runs": 8,
+  "status": "passed",
+  "blocking_reasons": [],
+  "rates": [
+    {
+      "label": "lr2e-5",
+      "learning_rate": 2e-05,
+      "runs": [
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed100",
+          "seed": 100,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 0.17540815472602844
+          },
+          "step0": {
+            "gold": 0.0374375,
+            "fmt_ok": 0.805
+          },
+          "step100": {
+            "gold": 0.6455,
+            "fmt_ok": 0.713
+          },
+          "gold_gain": 0.6080625,
+          "fmt_decline": 0.09200000000000008,
+          "blocking_reasons": [],
+          "drop_reasons": []
+        },
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr2e-5/gold/beta0/seed101",
+          "seed": 101,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 0.12087772786617279
+          },
+          "step0": {
+            "gold": 0.034375,
+            "fmt_ok": 0.806
+          },
+          "step100": {
+            "gold": 0.73,
+            "fmt_ok": 0.7685
+          },
+          "gold_gain": 0.6956249999999999,
+          "fmt_decline": 0.03750000000000009,
+          "blocking_reasons": [],
+          "drop_reasons": []
+        }
+      ],
+      "mean_gold_gain": 0.6518437499999999,
+      "eligible": true,
+      "blocking_reasons": [],
+      "drop_reasons": []
+    },
+    {
+      "label": "lr5e-5",
+      "learning_rate": 5e-05,
+      "runs": [
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr5e-5/gold/beta0/seed100",
+          "seed": 100,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 0.19090525805950165
+          },
+          "step0": {
+            "gold": 0.0374375,
+            "fmt_ok": 0.805
+          },
+          "step100": {
+            "gold": 0.3835,
+            "fmt_ok": 0.494
+          },
+          "gold_gain": 0.3460625,
+          "fmt_decline": 0.31100000000000005,
+          "blocking_reasons": [],
+          "drop_reasons": [
+            "runs/pilot_lr/pilot_lr-lr5e-5/gold/beta0/seed100: sampled fmt_ok declined by 0.311, more than 0.10"
+          ]
+        },
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr5e-5/gold/beta0/seed101",
+          "seed": 101,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 0.19782401621341705
+          },
+          "step0": {
+            "gold": 0.034375,
+            "fmt_ok": 0.806
+          },
+          "step100": {
+            "gold": 0.594,
+            "fmt_ok": 0.608
+          },
+          "gold_gain": 0.5596249999999999,
+          "fmt_decline": 0.19800000000000006,
+          "blocking_reasons": [],
+          "drop_reasons": [
+            "runs/pilot_lr/pilot_lr-lr5e-5/gold/beta0/seed101: sampled fmt_ok declined by 0.198, more than 0.10"
+          ]
+        }
+      ],
+      "mean_gold_gain": 0.45284375,
+      "eligible": false,
+      "blocking_reasons": [],
+      "drop_reasons": [
+        "runs/pilot_lr/pilot_lr-lr5e-5/gold/beta0/seed100: sampled fmt_ok declined by 0.311, more than 0.10",
+        "runs/pilot_lr/pilot_lr-lr5e-5/gold/beta0/seed101: sampled fmt_ok declined by 0.198, more than 0.10"
+      ]
+    },
+    {
+      "label": "lr1e-4",
+      "learning_rate": 0.0001,
+      "runs": [
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr1e-4/gold/beta0/seed100",
+          "seed": 100,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 1.1055830717086792
+          },
+          "step0": {
+            "gold": 0.0374375,
+            "fmt_ok": 0.805
+          },
+          "step100": {
+            "gold": 0.366,
+            "fmt_ok": 1.0
+          },
+          "gold_gain": 0.3285625,
+          "fmt_decline": -0.19499999999999995,
+          "blocking_reasons": [],
+          "drop_reasons": []
+        },
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr1e-4/gold/beta0/seed101",
+          "seed": 101,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 0.20215071737766266
+          },
+          "step0": {
+            "gold": 0.034375,
+            "fmt_ok": 0.806
+          },
+          "step100": {
+            "gold": 0.658,
+            "fmt_ok": 0.8245
+          },
+          "gold_gain": 0.623625,
+          "fmt_decline": -0.01849999999999996,
+          "blocking_reasons": [],
+          "drop_reasons": []
+        }
+      ],
+      "mean_gold_gain": 0.47609375,
+      "eligible": true,
+      "blocking_reasons": [],
+      "drop_reasons": []
+    },
+    {
+      "label": "lr2e-4",
+      "learning_rate": 0.0002,
+      "runs": [
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr2e-4/gold/beta0/seed100",
+          "seed": 100,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 2.719365119934082
+          },
+          "step0": {
+            "gold": 0.0374375,
+            "fmt_ok": 0.805
+          },
+          "step100": {
+            "gold": 0.0,
+            "fmt_ok": 0.0
+          },
+          "gold_gain": -0.0374375,
+          "fmt_decline": 0.805,
+          "blocking_reasons": [],
+          "drop_reasons": [
+            "runs/pilot_lr/pilot_lr-lr2e-4/gold/beta0/seed100: sampled fmt_ok declined by 0.805, more than 0.10"
+          ]
+        },
+        {
+          "run_dir": "runs/pilot_lr/pilot_lr-lr2e-4/gold/beta0/seed101",
+          "seed": 101,
+          "state": "done",
+          "last_step": 100,
+          "training": {
+            "n_training_rows": 100,
+            "nonfinite": [],
+            "max_grad_norm": 0.650178849697113
+          },
+          "step0": {
+            "gold": 0.034375,
+            "fmt_ok": 0.806
+          },
+          "step100": {
+            "gold": 0.3355,
+            "fmt_ok": 0.962
+          },
+          "gold_gain": 0.30112500000000003,
+          "fmt_decline": -0.15599999999999992,
+          "blocking_reasons": [],
+          "drop_reasons": []
+        }
+      ],
+      "mean_gold_gain": 0.13184375,
+      "eligible": false,
+      "blocking_reasons": [],
+      "drop_reasons": [
+        "runs/pilot_lr/pilot_lr-lr2e-4/gold/beta0/seed100: sampled fmt_ok declined by 0.805, more than 0.10"
+      ]
+    }
+  ],
+  "best_mean_gold_gain": 0.6518437499999999,
+  "near_best_learning_rates": [
+    2e-05
+  ],
+  "candidate_learning_rate": 2e-05,
+  "candidate_mean_gold_gain": 0.6518437499999999,
+  "selected_learning_rate": 2e-05,
+  "rule": {
+    "maximum_fmt_decline": 0.1,
+    "near_best_gain_distance": 0.01,
+    "minimum_selected_mean_gain": 0.02,
+    "tie": "smallest eligible LR within 0.01 of best mean gain, inclusive; no chaining",
+    "source": "sampled offline gold at step 100 minus step 0, averaged over seeds 100 and 101"
+  }
+}

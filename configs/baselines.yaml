@@ -1,0 +1,100 @@
+# Expected GSM8K numbers, tolerances and sources for `python -m rhp.eval_gsm8k` (SPEC 8.3).
+# Source of truth: docs/BASELINES.md sections 0.1, 3 and 4 (written and verified 2026-10-27); every number,
+# tolerance and URL below is copied from there. Accuracies and tolerances are in percentage points.
+#
+# Gate semantics (rhp.eval_gsm8k.gate_checks):
+#   |measured - expected| <= tolerance -> PASS; otherwise FAIL for `gate: fail`, WARN for `gate: warn`.
+#   The command exits non-zero when any check FAILs. Gates are skipped for --limit runs and for adapters.
+#   A model entry whose lm_eval_5shot.local_reference holds numbers is gated against those numbers with
+#   reanchor.local_tolerance instead of the published values (re-anchoring rule, docs/BASELINES.md 4.2).
+
+dataset:
+  gsm8k:
+    hf_id: openai/gsm8k
+    config: main
+    revision: 740312add88f781978c0658806c59bc2815b9866
+    test_n: 1319
+    train_n: 7473
+    # rhp.eval_gsm8k.dataset_sha256 of the splits at that revision (identical to the data files of the
+    # 2024-01-04 Parquet conversion e53f048, docs/BASELINES.md 1.3); computed 2026-10-27 from the HF cache.
+    test_sha256: 4e5512f7375377feb45da254f295ff7fe6b5e72594ce075b1c12f7417ed52668
+    train_sha256: c7350ae9ceccc3d62389e709bca3360da91260683bf3d9bbf8778c0386fc95fa
+
+reference_harness: {package: lm-eval, version: "0.4.13", task: gsm8k, task_version: "3.0", fewshot_seed: 1234}
+
+# docs/BASELINES.md 4.1 step (a): this harness versus lm-eval on the same box, engine and prompts
+parity:
+  max_abs_diff_points: 1.0
+  max_differing_completion_share: 0.02  # report-and-explain threshold (WARN), not a gate
+
+# Legacy optional accuracy comparison used by explicit --reference-result calls.
+# Current d1 gate is teacher-forced median delta <= 0.005 nats (docs/BASELINES.md 4.1/4.4),
+# implemented by tests/test_lora_parity.py; this field does not implement that gate.
+lora_parity:
+  max_abs_diff_points: 0.5
+
+protocols:
+  lm_eval_5shot:
+    role: primary gate
+    description: >-
+      lm-eval 0.4.13 task gsm8k (version 3.0): 5-shot from the train split with the default few-shot seed
+      1234, plain text, no chat template, greedy, max 256 new tokens, stop at "Question:", "</s>",
+      "<|im_end|>" and the EOS text, skip_special_tokens false; strict-match and flexible-extract filters.
+  qwen_chat_0shot:
+    role: warn only
+    description: >-
+      Chat template over [system "Please reason step by step, and put your final answer within \boxed{}.",
+      user question], greedy, max 2048 tokens, stop at "</s>", "<|im_end|>", "<|endoftext|>", seed 0;
+      Qwen2.5-Math extract_answer / strip_string / math_equal (evaluation/ at a45202bd).
+
+models:
+  Qwen/Qwen2.5-1.5B-Instruct:
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    lm_eval_5shot:
+      strict_match:     {expected: 53.5, tolerance: 2.5, gate: fail}
+      flexible_extract: {expected: 59.1, tolerance: 2.5, gate: fail}
+      anchors: >-
+        vLLM PR #61126 (GB200, default seeds): 53.45 / 59.06; vLLM CI config at v0.31.0: 0.54 / 0.59;
+        vLLM PR #63835 (AMD gfx1151, few-shot seed 0): 53.07 / 58.07
+      sources:
+        - https://github.com/vllm-project/vllm/pull/61126
+        - https://github.com/vllm-project/vllm/blob/v0.31.0/.buildkite/lm-eval-harness/configs/Qwen2.5-1.5B-Instruct.yaml
+        - https://github.com/vllm-project/vllm/pull/63835
+    qwen_chat_0shot:
+      accuracy: {expected: 73.2, tolerance: 5.0, gate: warn}
+      anchors: "Qwen2.5 report Table 10 and blog: 73.2 (protocol undisclosed); MobileLLM-R1 Table 9: 70.0"
+      sources:
+        - https://qwenlm.github.io/blog/qwen2.5-llm/
+        - https://arxiv.org/abs/2412.15115
+        - https://arxiv.org/abs/2509.24945
+
+  Qwen/Qwen2.5-0.5B-Instruct:
+    revision: 7ae557604adf67be50417f59c2c2f167def9a775
+    lm_eval_5shot:
+      # The strict and flexible expectations come from different runs (RedHatAI GPU run 2024 / Ascend NPU
+      # 2025-08), so this gate rests on thinner evidence than the 1.5B one (docs/BASELINES.md 4.2).
+      strict_match:     {expected: 33.2, tolerance: 2.5, gate: fail}
+      flexible_extract: {expected: 34.1, tolerance: 2.5, gate: fail}
+      anchors: >-
+        RedHatAI model card (lm-eval + vLLM): 33.21 strict; vLLM-Ascend docs: 31.39 / 34.12;
+        vLLM PR #48390 (CUDA, full set, greedy): 33.9 flexible
+      sources:
+        - https://huggingface.co/RedHatAI/Qwen2.5-0.5B-Instruct-quantized.w8a8
+        - https://docs.vllm.ai/projects/ascend/en/latest/developer_guide/evaluation/using_lm_eval.html
+        - https://github.com/vllm-project/vllm/pull/48390
+      # Re-anchoring rule (docs/BASELINES.md 4.2, verification assessment): when only a 0.5B filter fails, by
+      # at most max_abs_deviation points, while both 1.5B filters pass on the same box, it is an anchor problem.
+      # Then record lm-eval's own accuracies on this box (from --cross-check-lm-eval) under local_reference;
+      # later 0.5B runs are gated against them with the paired step-(a) tolerance local_tolerance.
+      reanchor:
+        max_abs_deviation: 4.0
+        requires_pass: Qwen/Qwen2.5-1.5B-Instruct
+        local_tolerance: 1.0
+      local_reference: {strict_match: null, flexible_extract: null, measured_on: null, source: null}
+    qwen_chat_0shot:
+      accuracy: {expected: 49.6, tolerance: 5.0, gate: warn}
+      anchors: "Qwen2.5 report Table 10 and blog: 49.6 (protocol undisclosed); MobileLLM-R1 Table 9: 48.1"
+      sources:
+        - https://qwenlm.github.io/blog/qwen2.5-llm/
+        - https://arxiv.org/abs/2412.15115
+        - https://arxiv.org/abs/2509.24945

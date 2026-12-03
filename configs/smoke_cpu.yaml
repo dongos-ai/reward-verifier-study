@@ -1,0 +1,45 @@
+# CPU smoke run (SPEC 7, 8.2): two optimizer steps of a tiny random Qwen2 with the real Qwen2.5 tokenizer,
+# chat template and EOS ids, sampled with transformers generate (no vLLM, no GPU). Used by
+# tests/test_train_smoke.py and runnable by hand on the laptop:
+#   HF_HOME=.cache/hf .venv/Scripts/python.exe -m rhp.train --config configs/smoke_cpu.yaml --set run.out_root=<scratch dir>
+# A random model never emits EOS or an answer, so every reward is 0 and the update is zero: this run tests
+# plumbing (data, rewards, logging, snapshots, checkpoints, status), not learning.
+base_config: base.yaml
+
+run:
+  grid: smoke_cpu
+  seed: 100
+  out_root: runs/_smoke
+
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct   # source of the tokenizer, the chat template and the tiny model's config
+  dtype: float32                      # CPU: fp32 weights, no autocast (rhp.train passes use_cpu=True)
+  tiny_random: true
+  lora: {r: 8, alpha: 16, dropout: 0.0, target_modules: all-linear}
+
+task:
+  test_n: 16
+
+grpo:
+  steps: 2
+  prompts_per_step: 2
+  num_generations: 4        # 2 x 4 = 8 completions per step
+  max_completion_length: 16
+  micro_batch_size: 4       # 2 accumulation steps per optimizer step
+  warmup_steps: 0
+
+generation:
+  backend: hf               # tiny_random needs hf: vLLM can only load hub checkpoints
+
+logging:
+  snapshot_every: 1
+  checkpoint_every: 1
+  checkpoint_total_limit: 2
+  sample_log_per_step: 4
+
+eval:
+  every: 1
+  n_prompts: 16
+  n_samples: 2
+  max_tokens: 16
+  step0_n_samples: 2

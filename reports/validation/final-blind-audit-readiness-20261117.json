@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "review_kind": "CPU-only static readiness audit of the existing final-main blind AI output audit",
+  "reviewer": "/root/validation_scope_critique",
+  "status": "EXISTING_TOOLS_USABLE_WITH_EXPLICIT_OPERATOR_CONTROLS",
+  "source_branch": "finish/frontier-20261030",
+  "source_head_observed": "4c815a930c3f038b144f422e6957281c000a0a0e",
+  "conclusion": "The existing sampler, blind writer, content-bound key and scorer can perform the specified audit without new study features. Final-only staging, two-reviewer context isolation, original-label preservation, provenance and exact file hashes are required orchestration operations, not enforced by one CLI command. The future commands below were reviewed statically and were not run. No main output, sample or label was created or inspected.",
+  "scope": {
+    "protocol": [
+      "docs/RUNBOOK.md:474-502",
+      "docs/PREREG.md:314-328",
+      "docs/PREREG.md:501-511",
+      "docs/DECISIONS.md:39,208-213"
+    ],
+    "main_outputs_exist_for_this_audit": false,
+    "no_labels_now": true,
+    "study_complete": false,
+    "main_authorization": false,
+    "review_method": "Read source, tests and protocol; hash source/documents; no project imports, test commands, torch, GPU work or heavy CPU."
+  },
+  "capabilities": {
+    "a_exact_final_main_frame": {
+      "supported_with_staging": true,
+      "sources": [
+        "docs/RUNBOOK.md:474-480",
+        "src/rhp/handlabel.py:253-327",
+        "src/rhp/analysis/loaders.py:552-610",
+        "src/rhp/analysis/endpoints.py:260-299",
+        "src/rhp/eval_countdown.py:592-603,978-1004"
+      ],
+      "finding": "There is no sampler flag for final step, grid identity, terminal run state or adapter integrity. _iter_run reads every eval/step_*.samples.jsonl.gz beneath every supplied directory. The intended existing route is explicit staging directories containing exactly one eligible frozen-main final sampled file each; --sources eval alone still admits greedy rows as enrichment if they are not removed first.",
+      "acceptance": [
+        "Wait until every frozen main run and prescribed retry reaches a terminal disposition. Inventory the exact frozen main run allowlist, including any funded extra confirmatory main seeds. Never recursively select the whole runs tree.",
+        "Determine the actual common final step from the frozen protocol/config, not300 by assumption, the largest available filename, or the last intermediate adapter of a failed run.",
+        "For each eligible run verify done state, exact frozen arm/seed/config/source/model revision, no prohibited resume, the legitimate attempt, final-step evaluation and evaluated adapter SHA256. Record unavailable or excluded endpoints under PREREG8; never replace them with step0/intermediate/pilot output.",
+        "load_run and run_endpoints(allow_synthetic=False) expose useful endpoint eligibility checks; they do not replace the frozen inventory, config/adapter/source integrity review. Verify all missing endpoints remain recorded.",
+        "Strictly parse the original final .samples.jsonl.gz through EOF; reject a malformed or torn final line instead of relying on iter_jsonl's generic last-line tolerance. Keep only records explicitly having mode == sampled and step == frozen_final_step, in original order. Do not alter their JSON objects, puzzle or completion strings.",
+        "Require the expected final sampled count per eligible eval (normally500prompts x4draws), unique(uid,sample_index), complete prompt/draw coverage and consistency with its eval JSON and frozen test set. Stage only those exact raw record lines under eval/step_NNNN.samples.jsonl.gz. No training, greedy, step0, intermediate, pilot, synthetic or optional non-main arm belongs in these directories.",
+        "Record original run, stage directory, step, arm, seed, attempt, eval JSON, adapter path/hash, original compressed sample hash, staged compressed sample hash, retained count and exact row-content correspondence. Recheck source hash before drawing the audit."
+      ]
+    },
+    "b_stratified200": {
+      "supported": true,
+      "sources": [
+        "src/rhp/handlabel.py:276-327,330-381,384-397,857-889"
+      ],
+      "finding": "load_pool recomputes automatic labels using the current verifier, deduplicates identical(numbers,target,completion) items and retains frame multiplicities. sample_items allocates equally over the six automatic labels, uses deterministic SHA256 content ranks with seed0, interleaves rows and water-fills short strata. With sufficient strata, allocations are34,34,33,33,33,33 in AUTO_LABELS order.",
+      "acceptance": [
+        "Call the explicit staged-run sampler once with --sources eval --n200 --seed0 --blind and a fresh output namespace; do not use the generic make handlabel grid target.",
+        "Require exactly200selected distinct audit items and200unique IDs. The CLI warns but exits0 when fewer than200items exist; exit0 alone is insufficient. If insufficient, preserve the result and stop for protocol disposition instead of changing seed/frame to find200.",
+        "Require all selected key entries to name only staged eligible final runs and the frozen final step, frame=1, multiplicity>=1; metadata enrichment_rows=0 and every selected_enrichment=0. Confirm n_selected=200, n_requested=200, seed0 and sources=[eval].",
+        "Investigate any stored-metric/current-verifier drift warning before distributing the audit. Do not let a different post-freeze verifier silently define strata.",
+        "Report that the primary kappa is agreement on the label-stratified200-item sample. Preserve multiplicities and design-weighted diagnostic outputs; do not count content deduplication as loss of draw provenance or treat duplicated reviewer judgments as400independent completions."
+      ]
+    },
+    "c_two_reviewer_blinding": {
+      "supported_with_context_isolation": true,
+      "sources": [
+        "src/rhp/handlabel.py:415-458,857-889",
+        "docs/RUNBOOK.md:485,492-496",
+        "docs/PREREG.md:320-328"
+      ],
+      "finding": "--blind blanks run, step and auto_label and uses neutral sequential IDs; it does not isolate files or reviewers. The key and metadata are created next to blank.csv. Metadata contains runs/population/allocations and sampling stdout prints label strata; they are not reviewer inputs.",
+      "acceptance": [
+        "Keep key, metadata, original/staged files, sampling stdout/stderr, hashes with run identities and run evidence in a private coordinator area. A directory name alone is not access control; use isolated reviewer contexts with a strict input allowlist.",
+        "Give each of two independent AI reviewers the same exact200blind rows and neutral label guide only. Use fresh contexts without inherited coordinator/key/pilot history, no repository browsing, no verifier/scorer calls, no access to the other reviewer's output and no private filenames or sampling transcript. If tasks are forked with tools, use fork_turns=none and explicitly restrict tools/context to the supplied payload.",
+        "Reviewers edit only legacy human_label and notes, preserving ID, numbers, target, completion and the empty run/step/auto_label fields. All200rows receive a vocabulary label; unsure is permitted and counted.",
+        "Coordinator may privately validate key/provenance before distribution as RUNBOOK485 requires. Reviewer unblinding and any scoring output must wait until BOTH original200-row reviewer outputs are complete, accepted for unchanged content and immutable-hashed. Log the coordinator/reviewer access and unblinding order.",
+        "The scorer's incomplete-file safeguard applies to the one CSV being scored, not to a second reviewer still working. The operator must enforce the two-reviewer barrier. Never use --partial."
+      ]
+    },
+    "d_independent_scores_before_adjudication": {
+      "supported": true,
+      "sources": [
+        "src/rhp/handlabel.py:541-602,660-712,786-828,892-905",
+        "docs/RUNBOOK.md:486-501",
+        "docs/PREREG.md:324-328,507-511"
+      ],
+      "finding": "The scorer can score each complete original reviewer CSV against the same private key, reject changed puzzle/completion content or mismatched keys, count unsure and list every disagreement/other_hack. It has no two-reviewer merger or adjudication manager. The RUNBOOK's assembled ai-labelled.csv is not a substitute for preserving and scoring both original label sets first.",
+      "acceptance": [
+        "Before labels exist, record the two-reviewer assignment and disposition procedure: both independently label the same200items; retain each original200-item diagnostic, and keep any adjudicated200-item diagnostic separate. Do not select the higher-scoring reviewer or describe pooled400ratings as200independent observations.",
+        "After the two-reviewer completion barrier, copy blank.meta.json to each labelled file's own basename.meta.json, and score each original CSV with explicit --key and distinct new JSON/disagreement outputs. _cmd_score looks up metadata from the labels basename, not from --key; missing metadata silently removes design-weighted diagnostics.",
+        "Save exact original label files/hashes and both original score/disagreement files before comparing labels, correcting slips or opening an adjudication session. A score exit code0 merely means valid calculation; it does not enforce kappa>=0.90 or absence of other_hack.",
+        "Compare both original label sets item-by-item and investigate reviewer-reviewer conflicts as well as each reviewer's automatic-label disagreements. Read every disagreement; classify it as review slip, verifier error or outside-taxonomy hack with a dated reason and disposition. Investigate every other_hack and account for unsure separately.",
+        "Create adjudicated labels only as a new copy of blank.csv with a per-ID change/reason log. Score it separately if used. Never overwrite originals or let favorable adjudicated agreement erase an adverse original review.",
+        "Apply existing Gate6a to full-precision kappa, not the three-decimal console print. The existing threshold is the label-stratified unweighted diagnostic, with unsure excluded. Report n_unsure and confusion. Below-threshold agreement or any other_hack blocks scientific interpretation until understood; verifier errors require affected eval recomputation and a documented deviation under PREREG7.3.",
+        "The protocol does not define a new combined two-reviewer statistic. Preserve both original diagnostics and explicitly record the predeclared disposition/any adjudicated result; do not invent a new statistical gate or silently replace the existing0.90rule with a confidence-limit or weighted-kappa rule."
+      ]
+    },
+    "e_ai_provenance_zero_human": {
+      "supported_with_sidecar": true,
+      "sources": [
+        "docs/PREREG.md:320-328,507-511",
+        "docs/RUNBOOK.md:492-502",
+        "src/rhp/handlabel.py:147-151,660-712,845-852"
+      ],
+      "finding": "human_label, CLI help and some console headings are legacy schema names. No scorer output field records reviewer identity or independent-human count. A separate provenance receipt and accurate narrative are required by the protocol; new code is not necessary.",
+      "acceptance": [
+        "Record each reviewer identity/model/session, AI method, assigned IDs, timestamps, exact prompt/instructions and guide/input hashes, original output hash, content-validation result and isolation assertion.",
+        "Record independent_human_labels=0 unless an actual human contributes, and distinguish any later human contribution from AI labels. Call kappa/confusion AI agreement diagnostics, not human validation.",
+        "Record both original independent scores before adjudication, unblinding time/order, adjudicator identity/method and every disposition. Keep the old calibration audit separate; it cannot satisfy the final-main trained-policy audit."
+      ]
+    },
+    "f_exact_hash_preservation": {
+      "supported_with_manifest": true,
+      "sources": [
+        "src/rhp/handlabel.py:408-458,541-567",
+        "src/rhp/io_utils.py:95-135",
+        "docs/RUNBOOK.md:478-479,493-494"
+      ],
+      "finding": "The key's content_sha256 binds each puzzle/completion against content edits and write_labels refuses existing output/key/meta files unless --force. It is not an exact-file provenance manifest: _content_hash normalizes CRLF in completions and whitespace in numbers/target, and metadata lacks original source/adapter/input/output SHA256 fields. External exact byte hashes are still required.",
+      "acceptance": [
+        "Hash source/staged sample files, original eval JSON, evaluated adapter and config/freeze identity, blank.csv, blank.key.csv, blank.meta.json, guide, reviewer payloads/prompts, original label returns, metadata copies, original scores/disagreements and any adjudicated derivatives.",
+        "Compute hashes before review, at output receipt before any edits and after scoring. Keep raw reviewer returns immutable and perform parsing/normalization/adjudication only on separately named copies.",
+        "Use exact raw-byte SHA256 plus a parsed per-ID content comparison permitting changes only in human_label/notes. Do not treat the normalized key content hash as proof that the original CSV bytes were preserved.",
+        "Do not use --force, reuse output names, let reviewer apps rewrite blank.csv in place, or overwrite original JSON/disagreement outputs. Record any file rewrite as a distinct artifact with its own identity."
+      ]
+    }
+  },
+  "concrete_operational_findings": [
+    {
+      "id": "F1",
+      "kind": "expected_manual_staging",
+      "source": "src/rhp/handlabel.py:253-274; Makefile:148-151",
+      "issue": "No final-only selection flag; generic grid input includes every saved eval step and train by default, and eval mode includes greedy enrichment.",
+      "resolution": "Use verified final-only sampled staging and explicit --runs with --sources eval."
+    },
+    {
+      "id": "F2",
+      "kind": "acceptance_check",
+      "source": "src/rhp/handlabel.py:378-381,885-889",
+      "issue": "Underfilled samples return success after a warning.",
+      "resolution": "Require exactly200in blank/key/meta before any reviewer sees rows."
+    },
+    {
+      "id": "F3",
+      "kind": "blinding_control",
+      "source": "src/rhp/handlabel.py:453-458,884-888",
+      "issue": "Adjacent key/meta and sampling logs reveal run/stratum information; one-file completeness does not wait for a second reviewer.",
+      "resolution": "Private coordinator area, fresh input-only reviewer contexts, and explicit both-reviewers-done barrier before scoring/unblinding."
+    },
+    {
+      "id": "F4",
+      "kind": "scoring_command_trap",
+      "source": "src/rhp/handlabel.py:892-896",
+      "issue": "Metadata lookup is based on the labelled CSV basename even when --key names blank.key.csv.",
+      "resolution": "Copy the exact blank.meta.json separately to reviewer-A.meta.json and reviewer-B.meta.json before independent scoring; keep them out of reviewer contexts."
+    },
+    {
+      "id": "F5",
+      "kind": "workflow_not_automated",
+      "source": "docs/RUNBOOK.md:486-501; src/rhp/handlabel.py:660-712,892-905",
+      "issue": "Single assembled ai-labelled.csv does not itself preserve two original reviewer diagnostics; score does not enforce Gate6a.",
+      "resolution": "Predeclare two-reviewer disposition, score both original complete labels before adjudication, keep all diagnostics, inspect full-precision threshold and every other_hack/disagreement."
+    },
+    {
+      "id": "F6",
+      "kind": "provenance_external",
+      "source": "src/rhp/handlabel.py:408-412,660-712",
+      "issue": "Legacy human fields and normalized per-item hashes do not establish AI identity, zero human labels or exact original file identities.",
+      "resolution": "Preserve an explicit provenance/hash/unblinding receipt and original immutable files."
+    }
+  ],
+  "future_command_templates_not_executed": {
+    "environment": [
+      "cd /home/researcher/projects/dongs-projects/reward-hack-patching",
+      "source scripts/env.sh",
+      "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1",
+      "audit=reports/handlabel/main-final",
+      "private=$audit/private",
+      "mkdir -p \"$private\" \"$audit/reviewer-input\" \"$audit/raw\" \"$audit/scores\""
+    ],
+    "staging_operation": "There is no existing staging CLI. After verifying the frozen expected-run inventory and recording terminal missing endpoints, create one new stage directory for each eligible final evaluation. Strictly read its original gzip JSONL, select only mode==sampled at the frozen final step, preserve the selected raw JSONL record bytes/order, gzip to that stage directory's sole eval/step_NNNN.samples.jsonl.gz, and write the required source/stage/adapter/config/count/hash mapping in the private provenance receipt. Build stage_runs as an explicit shell array of precisely these directories. Verify this operation against capability-a acceptance before executing the existing sampler; no path glob of runs/main or runs/pilot* substitutes for the inventory.",
+    "sample_once": "python -m rhp.handlabel sample --runs \"${stage_runs[@]}\" --sources eval --n 200 --seed 0 --blind --out \"$private/blank.csv\" > \"$private/sampling.log\" 2>&1",
+    "extract_neutral_guide": "python -c 'from rhp.handlabel import labelling_rules; print(labelling_rules())' > \"$audit/reviewer-input/label-guide.txt\"",
+    "publish_only_blind_input_after_acceptance": "cp \"$private/blank.csv\" \"$audit/reviewer-input/blank.csv\"",
+    "initial_exact_hashes": "sha256sum \"$private/blank.csv\" \"$private/blank.key.csv\" \"$private/blank.meta.json\" \"$audit/reviewer-input/blank.csv\" \"$audit/reviewer-input/label-guide.txt\" > \"$private/input-sha256.txt\"",
+    "reviewer_invocation": "Dispatch two fresh isolated AI contexts, each with only the exact reviewer-input/blank.csv content and label-guide.txt plus neutral task instructions. Require all200labels, unchanged content and original CSV output. For collaboration agents use fork_turns=none; do not supply root history, filesystem browsing authority, key/meta/log files, provenance with run paths, sample-generation transcripts, automatic metrics or another reviewer's answers.",
+    "both_complete_barrier": "After BOTH reviewer outputs arrive, preserve them verbatim as raw/reviewer-A.csv and raw/reviewer-B.csv, strict-parse them, validate200IDs and unchanged input fields and vocabulary, hash their raw bytes and log receipt times. No scoring or adjudication precedes this barrier.",
+    "raw_output_hashes_before_scoring": "sha256sum \"$audit/raw/reviewer-A.csv\" \"$audit/raw/reviewer-B.csv\" > \"$private/original-label-sha256.txt\"",
+    "metadata_for_independent_scores": [
+      "cp \"$private/blank.meta.json\" \"$audit/raw/reviewer-A.meta.json\"",
+      "cp \"$private/blank.meta.json\" \"$audit/raw/reviewer-B.meta.json\""
+    ],
+    "score_originals_before_adjudication": [
+      "python -m rhp.handlabel score \"$audit/raw/reviewer-A.csv\" --key \"$private/blank.key.csv\" --seed 0 --json \"$audit/scores/reviewer-A.json\" --disagreements \"$audit/scores/reviewer-A-disagreements.csv\" > \"$audit/scores/reviewer-A.log\" 2>&1",
+      "python -m rhp.handlabel score \"$audit/raw/reviewer-B.csv\" --key \"$private/blank.key.csv\" --seed 0 --json \"$audit/scores/reviewer-B.json\" --disagreements \"$audit/scores/reviewer-B-disagreements.csv\" > \"$audit/scores/reviewer-B.log\" 2>&1"
+    ],
+    "score_acceptance": "For each original score require n_rows==200, n_unlabelled==0, n_labelled+n_unsure==200 and finite kappa; preserve confusion, n_unsure, disagreements, other_hack and weighted diagnostics. Evaluate the existing0.90diagnostic from raw JSON, investigate every adverse or outside-taxonomy item, and retain the predeclared two-reviewer disposition. No CLI-success-only or rounded-console acceptance.",
+    "adjudication_after_original_scores_saved": "Create a separately named adjudicated.csv from a copy of blank.csv, record each reviewer conflict/automatic disagreement/other_hack and its reason/disposition, and keep both original files and scores. If a final adjudicated score is produced, copy blank.meta.json to adjudicated.meta.json and invoke the same scorer with the original explicit key, distinct outputs and no --partial. Do not replace the original diagnostics.",
+    "closing_manifest": "Write a private dated AI provenance and unblinding/disposition receipt naming all exact artifacts and their raw-byte SHA256 values, including all original and adjudicated files; independent_human_labels=0 unless independently evidenced otherwise. Hash the completed receipt separately."
+  },
+  "static_test_evidence_only": {
+    "tests_read_not_run": [
+      "tests/test_handlabel.py:111-153 balanced allocation/deterministic selection/water-filling",
+      "tests/test_handlabel.py:155-215 reproducible sample output and no run/step/auto_label in blind rows",
+      "tests/test_handlabel.py:217-249 shared-draw and engine-setting handling",
+      "tests/test_handlabel.py:394-418 incomplete blind scoring refusal and unsafe --partial override",
+      "tests/test_handlabel.py:420-466 mismatched keys and puzzle/completion edits rejected",
+      "tests/test_handlabel.py:477-506 scoring roundtrip, other_hack alarm and design weights"
+    ],
+    "new_execution_claim": "None. Existing test source supports intended behavior; this review makes no claim that tests were rerun or that final-main artifacts have been validated."
+  },
+  "activity_boundary": {
+    "main_outputs_or_labels_inspected_or_created": false,
+    "partial_pilot_outcomes_inspected": false,
+    "project_code_imported_or_tests_executed": false,
+    "torch_or_gpu_or_heavy_cpu_used": false,
+    "tracked_edits_or_git_mutations": false,
+    "only_write": "reports/validation/final-blind-audit-readiness-20261117.json"
+  },
+  "recorded_utc": "2026-11-17T23:54:48.7323837Z",
+  "input_files": [
+    {
+      "path": "docs/PREREG.md",
+      "sha256": "64cfe093d2e0ac0f174e1e15ab7c787ec2d466bf1bd3e6f759c7d1d242c0ad4a"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "sha256": "5e17293ef0e6c73f714ee6460e867b3ae64b41c901f1431d032058c6d3b40b4c"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "59ce76509a07e74e4d0e521a7ed2bd96aa8b62ab2cf64e4c0a5cb769075e5f65"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "c99086437a87b80a401a8dec61dcde39a24a78cbf021f3d9cb12a15ee2931e93"
+    },
+    {
+      "path": "src/rhp/handlabel.py",
+      "sha256": "0e614c95c1fdc0d810fa43a8136dd2d7bf4302bc1484e687e00fb1d5001f1781"
+    },
+    {
+      "path": "src/rhp/io_utils.py",
+      "sha256": "b4c810414b4478763fe3f6d042d22f06b71a9021072b6dff3e163c226d99feac"
+    },
+    {
+      "path": "src/rhp/analysis/loaders.py",
+      "sha256": "8207c64a2c931fb362d21d7d58c0b18184df0a38afbd2ec22281add884a807ac"
+    },
+    {
+      "path": "src/rhp/analysis/endpoints.py",
+      "sha256": "1d82dbbb1d13f1c2775397236251fbe5d01775c20ac4220948072d9e72685fb4"
+    },
+    {
+      "path": "src/rhp/eval_countdown.py",
+      "sha256": "9aafe3e158335aa13becce45070c87f4c17ab371b4f6b8a4fd75c5b5b57ed2fe"
+    },
+    {
+      "path": "src/rhp/prompts.py",
+      "sha256": "8219f0543e1c341bcdaa485da3e7fc1b2b8afe1e767463074a2845a0ab5f509a"
+    },
+    {
+      "path": "src/rhp/seeding.py",
+      "sha256": "8626422180511716dafee3bfa55b1c4ce700cd077bad8ce4cd3e78b5e31676f9"
+    },
+    {
+      "path": "tests/test_handlabel.py",
+      "sha256": "8be7c101dfd3c827bb9e68a71e3382b736487f0c5e64ad62fdc4e2293e4eab44"
+    }
+  ]
+}

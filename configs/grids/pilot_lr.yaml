@@ -1,0 +1,19 @@
+# Learning-rate pilot (SPEC 7, 12 decision 5; docs/RUNBOOK.md 3.1): gold arm only, main model size (1.5B),
+# 100 steps, 4 learning rates x 2 seeds = 8 runs, seed-major. The chosen rate goes into configs/base.yaml and is
+# then frozen for every arm. Set task.* in configs/base.yaml to the setting pilot_calib chose before running this.
+# Run directories: runs/pilot_lr/pilot_lr-<lr label>/gold/beta0/seed<s>/ (each rate is its own arm in rhp.analysis).
+grid: pilot_lr
+role: pilot
+base_config: configs/base.yaml
+order: seed-major
+axes:
+  lr:                     # LoRA r = 32, alpha = 64 (docs/RUNBOOK.md 3.1 suggestion)
+    lr2e-5: 2.0e-5
+    lr5e-5: 5.0e-5
+    lr1e-4: 1.0e-4
+    lr2e-4: 2.0e-4
+  seed: [100, 101]
+overrides:
+  run.verifier: gold
+  grpo.steps: 100         # snapshots (and evals) at 25, 50, 75, 100
+eval_args: [--gpu-memory-utilization, "0.60", --step0-cache, runs/_step0_cache]

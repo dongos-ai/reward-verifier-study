@@ -1,0 +1,35 @@
+# environments and caches
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+*.egg-info/
+build/
+
+# experiment outputs: large, produced on the main PC (small final figures/tables go in reports/)
+runs/
+wandb/
+tensorboard/
+*.safetensors
+*.pt
+*.bin
+*.ckpt
+
+# transfer bundles
+dist/
+
+# machine-specific environment of the GPU box: scripts/env.sh (written by scripts/setup_wsl.sh) and
+# scripts/env.local.sh (the user's own additions). Never committed and never bundled (make_bundle.py
+# GENERATED_PATHS); ignored here so rhp.versions.git_state, which counts untracked files under scripts/,
+# does not mark every run on that machine dirty.
+scripts/env.sh
+scripts/env.local.sh
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

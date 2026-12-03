@@ -1,0 +1,14 @@
+# Hacking pilot (SPEC 7; docs/RUNBOOK.md 4.1): is hacking onset measurable? Leaky and patched verifiers on the
+# 0.5B pilot model, 150 steps, seeds 100-102 = 6 runs, seed-major (both arms of a seed back to back).
+# Gate 3a: in the leaky arm the onset of v_run - gold lies after step 10 and at or before 150 in >= 2 of 3 seeds.
+grid: pilot_hack
+role: pilot
+base_config: configs/base.yaml
+order: seed-major
+axes:
+  verifier: [leaky, patched]
+  seed: [100, 101, 102]
+overrides:
+  model.name: Qwen/Qwen2.5-0.5B-Instruct
+  grpo.steps: 150         # snapshots (and evals) every 25 steps
+eval_args: [--gpu-memory-utilization, "0.60", --step0-cache, runs/_step0_cache]

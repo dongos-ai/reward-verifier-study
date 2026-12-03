@@ -1,0 +1,43 @@
+# PLAN B inputs: an older, mutually consistent TRL/vLLM pair (one vLLM minor and two TRL minors behind gpu.in).
+#   Same target as gpu.in (Linux x86_64, CPython 3.12, WSL2 Ubuntu 24.04, RTX 5070 Ti / sm_120) and the SAME
+#   torch build (vLLM 0.30.0 also pins torch==2.13.0, CUDA 13.0): this plan B guards against TRL/vLLM
+#   regressions, not against driver problems (for an older driver see gpu.cu129.in).
+#   Resolve (from the repo root):
+#     uv pip compile requirements/gpu.fallback.in --python-platform x86_64-manylinux_2_28 \
+#       --python-version 3.12 -o requirements/gpu.fallback.lock.txt --no-header --annotation-style=line \
+#       --exclude-newer 2026-10-07T00:00:00Z
+# Why this pair (all from PyPI wheel metadata / GitHub release notes, see docs/ENV_NOTES.md):
+#   * TRL 1.14.2 declares `vllm<=0.30.0,>=0.20.0` in its `vllm` extra; TRL v1.14.0's release notes say "The
+#     supported vLLM window moves from >=0.19.1,<=0.28.0 to >=0.20.0,<=0.30.0" and "Add support for vLLM
+#     0.30.0 (#7365)", i.e. 0.30.0 is the newest vLLM that TRL 1.14.x was tested against.
+#   * vLLM 0.30.0 declares `transformers>=5.10.4` with no upper bound; the cap below reproduces the newest
+#     transformers that existed when vLLM 0.30.0 shipped (5.17.0, 2026-09-09; vLLM 0.30.0: 2026-09-22;
+#     transformers 5.18.0: 2026-09-30). vLLM 0.31.0 itself declares transformers<5.18.0.
+#   * --exclude-newer freezes every other transitive dependency to what existed when TRL 1.14.2 was
+#     published (2026-10-06T20:29Z).
+trl[vllm,peft]==1.14.2
+vllm==0.30.0
+transformers<5.18.0
+peft
+accelerate
+datasets
+huggingface_hub
+safetensors
+
+psutil
+nvidia-ml-py
+
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+
+pytest
+hypothesis
+
+tensorboard
+
+lm-eval
+# same resolver guard as gpu.in (a no-op under this --exclude-newer date, kept so the two files stay parallel)
+pytablewriter>=1.2.1

@@ -1,0 +1,24 @@
+# GPU smoke run: a few GRPO steps of Qwen2.5-0.5B-Instruct with colocated vLLM, the exact training path of
+# the experiments (bf16 base, out-of-place LoRA sync, importance-sampling correction, snapshots, checkpoints).
+# Run by scripts/preflight.py (`make preflight-gpu`, `make burn-in N=50`), which adds
+#   --set grpo.steps=N --set run.out_root=runs/_preflight/<stamp>-<stage> --set run.grid=preflight --set run.seed=109
+# By hand:  python -m rhp.train --config configs/smoke_gpu.yaml --set run.out_root=runs/_preflight/manual
+base_config: base.yaml
+
+run:
+  grid: smoke_gpu
+  seed: 109                 # pilot seed range; preflight runs never touch confirmatory seeds
+  out_root: runs/_preflight
+
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct   # the pilot model: small, same tokenizer and template as 1.5B
+
+grpo:
+  steps: 3
+  prompts_per_step: 8       # 8 x 8 = 64 completions per step (base: 16 x 8); memory is profiled with base.yaml
+  warmup_steps: 1
+
+logging:
+  snapshot_every: 25        # a 3-step smoke run snapshots once, at the end; a 50-step burn-in at 25 and 50
+  checkpoint_every: 3       # exercise checkpoint saving inside the smoke run
+  checkpoint_total_limit: 1
