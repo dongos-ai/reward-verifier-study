@@ -16,7 +16,7 @@ The active repository is `/home/researcher/projects/dongs-projects/reward-hack-p
 - [x] Resolve the remaining draft choices using pilot-independent margins and seed-count rules. Critique the filled draft, record its hashes, then freeze before any confirmatory run. Never label local commits as a public timestamp.
 - [x] Run the primary three-arm seed-paired grid, offline snapshots, final-adapter GSM8K checks, and blind trained-policy AI audit with explicit provenance. Independent human validation is absent unless actual human labels are collected. Optional grids remain subordinate to the core and the recorded budget.
 - [x] Generate the frozen reports, inspect the figures, finish the article and interview guide, and verify the full evidence archive by fresh extraction and CPU replay. README outcomes use the recorded paired estimates and uncertainty.
-- [x] Verify the separate source-only archive and write the [local delivery receipt](../dist/frontier-final-20261119/README.md).
+- [x] Verify the separate source-only archive and write the local delivery receipt (retained offline).
 
 - [x] Uploaded the finished source and compact evidence to the private `dongos-ai/dongs-projects` repository after local completion. Read back all 205 published files and confirmed their exact bytes, with the repository visibility and sibling project tree preserved. [Verified private upload](https://github.com/dongos-ai/reward-verifier-study/tree/991ca08ae66625bd0172efe580a698c99a2721cc/reward-hack-patching)
 

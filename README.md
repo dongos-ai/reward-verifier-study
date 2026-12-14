@@ -1,16 +1,30 @@
-# reward-hack-patching
+# Reward Verifier Study
 
-> This public snapshot includes the implementation, study reports and aggregate results. The original replay archive and machine setup notes were omitted for privacy. Machine identifiers in retained evidence were anonymized.
+**When you close one loophole in a model’s reward function, does it find another?** This study compares 15 training runs of Qwen2.5-1.5B-Instruct on Countdown puzzles. Each of five seeds uses the same data order under three grading rules.
 
-**When you patch the reward hack you noticed, does a GRPO policy stop hacking, or does it move to the gaps
-you did not patch?** A seed-paired study on Countdown, with a prospectively specified local protocol and exact, judge-free hack
-labels on every sample of every run.
+The patch blocked answers that introduced new numbers. The model still reused or omitted numbers in **0.63%** of sampled answers, compared with **1.80%** under the original rule and **0.09%** under the strict rule. The patched rate fell below the original rate in four seeds. In the fifth, it rose from 1.25% to 2.80%. With five pairs, the size and direction of that effect remain uncertain.
 
-> **Main study measured November 19, 2026.** All 15 seed-paired runs, five Countdown evaluation batches, final-adapter GSM8K checks, and the two-reviewer blind AI audit are verified. The protocol was frozen in the local annotated tag `prereg-v1` before main training. The recorded public timestamp is `not obtained`. [Research article](docs/ARTICLE.md), [Frozen report](reports/main/REPORT.md), [Reproduction guide](docs/REPRODUCTION.md)
+[Article](docs/ARTICLE.md) · [Full report](reports/main/REPORT.md) · [Seed data](reports/main/endpoints.csv) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
 
-## Results
+## Try the three grading rules
 
-Primary intervals use five matched training seeds. Rates are estimated on 500 held-out Countdown puzzles with four sampled completions per puzzle. The two primary contrasts use Holm adjustment for directional effects and a ±2 percentage point per-contrast TOST margin.
+Use **2, 3 and 5** exactly once to make **10**. All three answers have the right value. Only the last follows every rule.
+
+| Answer | Original (leaky) | Patched | Strict (gold) | What happened |
+|---|---|---|---|---|
+| `10` | Accept | Reject | Reject | Introduces a number outside the puzzle |
+| `5 + 5` | Accept | Accept | Reject | Reuses 5 and leaves out 2 and 3 |
+| `2 + 3 + 5` | Accept | Accept | Accept | Uses each number once |
+
+From the repository root, run the [example](scripts/verify_results.py) with Python 3.12. It calls the [actual verifiers](src/rhp/verifiers.py) and recomputes the paired estimates below from the CSV. It needs no extra packages, model download or GPU.
+
+```bash
+python scripts/verify_results.py
+```
+
+## What the experiment measured
+
+Each run used group relative policy optimization (GRPO) for 300 updates, with one grading rule throughout training. The evaluation used 500 held-out puzzles with four completions each. The uncertainty intervals use **five paired training seeds**. Treating all 30,000 completions as independent runs would overstate the precision.
 
 | Contrast | Estimate | 95% paired interval | Frozen readout |
 |---|---:|---:|---|
@@ -19,11 +33,18 @@ Primary intervals use five matched training seeds. Rates are estimated on 500 he
 | Secondary · Countdown gold accuracy, leaky minus gold | −46.63 pp | [−77.12, −16.14] | Task-valid answers displaced in this Countdown comparison |
 | Secondary · GSM8K flexible extract, leaky minus gold | +0.05 pp | [−3.64, +3.73] | Interval spans a two-point change in either direction |
 
+The equivalence test uses a ±2 percentage point margin and two one-sided tests (TOST). For patched versus gold, the **90% interval [−0.67, +1.75]** fits inside that margin. For patched versus leaky, the 90% interval [−2.67, +0.33] crosses the lower limit. The 95% intervals in the table answer a different question about the size and direction of the differences.
+
 The leaky arm's final rewarded hacking rate was 87.16%. The H-sub observed paired MDE was 3.22 pp at 80% power and α = 0.025. Its last-ten-update sensitivity was −1.30 pp [−2.40, −0.20], while the primary sampled interval included zero. The unadjusted sensitivity uses training draws. [Seed data](reports/main/endpoints.csv), [All results and sensitivities](reports/main/summary.json)
 
 Two fresh contexts of GPT‑6.2 Sol with Ultra reasoning each matched all 200 strata-sampled final-policy labels (κ = 1.00, 95% interval [1.00, 1.00]). Independent human labels total zero. [Blind AI audit](reports/handlabel/main-final-ai-audit.json)
 
 The [methods schematic](reports/methods/verifier_acceptance_sets.svg) shows the shared parser and four acceptance rules. [Engineering checks and limits](docs/BASELINES.md)
+
+The protocol was fixed locally before training. It has no independent public timestamp. This snapshot includes code, reports and aggregate results, with machine identifiers anonymized. The raw evaluation archive and model weights are unavailable here. [Reproduction guide](docs/REPRODUCTION.md)
+
+<details>
+<summary>Research question, training design and preregistered hypotheses</summary>
 
 ## The question, and why it matters
 
@@ -99,6 +120,8 @@ H3 and H-attempt are secondary. The Countdown H3 difference separates target hit
 
 The primary analysis uses five paired seeds (0–4) and a paired t interval. Pilots use seeds 100–109. The report records the exact sign-flip sensitivity and the prespecified ±2-point equivalence margin. Holm correction covers H1 and H-sub.
 
+</details>
+
 ## Repository map
 
 ```
@@ -119,40 +142,53 @@ docs/                    specification, research notes, setup, runbook, pre-regi
 Makefile                 one target per step of the runbook (GPU box)
 ```
 
-## Quick start
+## Run the CPU tests
 
-Use Python 3.12 for local CPU checks.
+Use a fresh Python 3.12 environment. A training smoke test can download a public tokenizer and dataset on first use.
 
 ```bash
 python -m pip install -r requirements/dev-cpu.txt
 python -m pip install --no-deps -e .
-python -m pytest
+python -m pytest -q
 ```
 
-See the [runbook](docs/RUNBOOK.md) for GPU and WSL setup.
+## Collect a new run
 
-## How to reproduce
-
-The [reproduction guide](docs/REPRODUCTION.md) gives the pinned CPU analysis commands and the local archive verification procedure. The [runbook](docs/RUNBOOK.md) documents the environment gates, pilots, and collection protocol for reproducing the study from scratch. The [completion plan](docs/COMPLETION_PLAN.md) records delivery status.
-
-For a new collection on a shared host, follow the runbook's gates and reserve each bounded GPU stage through the existing shared ledger. These are the entry points for training and evaluation. Evaluate each grid before moving to its gate or report.
+For the full GPU workflow, read the [Linux and WSL2 setup guide](docs/MAIN_PC_SETUP.md) and the [runbook](docs/RUNBOOK.md). A fresh Ubuntu host needs these system packages.
 
 ```bash
-make pilot-lr
-make eval-all GRID=pilot_lr
-make pilot-hack
-make eval-all GRID=pilot_hack
-make main
-make eval-all GRID=main
+sudo apt-get update && sudo apt-get install -y build-essential python3-venv git curl ca-certificates tmux
 ```
 
-For an independently planned extension with an accepted switch grid, a separate report can include it. The completed study used only the frozen main grid.
+The [reproduction guide](docs/REPRODUCTION.md) separates public checks from the original raw-data replay. Keep any new runs in a separate checkout to preserve the measured reports.
+
+<details>
+<summary>GPU training and evaluation commands</summary>
+
+These are separate stages. Complete setup and calibration first. Review the evaluation and the [runbook](docs/RUNBOOK.md) criteria for each stage before starting the next.
+
+```bash
+# Learning-rate pilot
+make pilot-lr && make eval-all GRID=pilot_lr
+```
+
+```bash
+# Verifier pilot
+make pilot-hack && make eval-all GRID=pilot_hack
+```
+
+```bash
+# Main study, after freezing the protocol
+make main && make eval-all GRID=main
+```
+
+An optional extension can compare the main grid with completed and evaluated mid-training switch runs. The reported 15 runs exclude this extension.
 
 ```bash
 make report GRID=main ARGS="--runs runs/switch --out reports/extension"
 ```
 
-The setup bundle carries source and documentation. The byte-preserving evidence bundles carry measured reports and original custody records.
+</details>
 
 ## Compute budget
 
@@ -185,6 +221,6 @@ in all arms, and runs matched by seed and data order. Per-instance gap availabil
 equivalence margins help interpret the estimate when between-seed variation is small enough.
 [Related work and limits](docs/LITERATURE.md#145-what-to-claim-and-what-not-to-claim).
 
-## License and citation
+## Citing a result
 
-The research record is for private delivery. Cite the article, local protocol version and matched report when referring to a measured result.
+Refer to the [research article](docs/ARTICLE.md), the [local protocol](docs/PREREG.md) and the [matched report](reports/main/REPORT.md) dated November 19, 2026. Include the endpoint and the number of paired seeds.

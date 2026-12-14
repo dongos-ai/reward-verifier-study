@@ -530,10 +530,16 @@ def test_the_training_process_keeps_both_locks_when_the_runner_is_killed(local_g
     proc = run_grid_process(path, script, *flock)
     child, runner = started(pids, proc)
     try:
-        held = set()
-        for fd in os.listdir(f"/proc/{child}/fd"):
-            with contextlib.suppress(OSError):
-                held.add(Path(os.readlink(f"/proc/{child}/fd/{fd}")).name)
+        if Path("/proc/self/fd").is_dir():
+            held = set()
+            for fd in os.listdir(f"/proc/{child}/fd"):
+                with contextlib.suppress(OSError):
+                    held.add(Path(os.readlink(f"/proc/{child}/fd/{fd}")).name)
+        else:
+            # macOS has no procfs. Inspect the child's descriptors via the native API.
+            import psutil
+
+            held = {Path(entry.path).name for entry in psutil.Process(child).open_files()}
         assert {".gpu.lock", ".run_grid.lock"} <= held
         os.kill(runner, signal.SIGKILL)
         proc.communicate(timeout=60)  # run_grid is gone ("make": flock(1) ended with it)

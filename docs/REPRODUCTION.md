@@ -2,6 +2,12 @@
 
 The main results come from 15 independently reviewed final adapters across the gold, leaky, and patched arms. The training seed is the inference unit. The local protocol tag `prereg-v1` points to `786ae59988a477f044b88568cc2965a712db6312`. The execution receipt is `0072bad39ed8b854e4bd2e0cc94be687cc889b4d`. The receipt records the tagged protocol and configuration hashes and the limits of the local timestamp. [Freeze receipt](PREREG.md#10-freeze-record), [Exact tagged protocol](FROZEN_PROTOCOL.md)
 
+## Recalculate the public comparison
+
+From the repository root, run `python scripts/verify_results.py` with Python 3.12. It exercises the study’s verifiers, reads the [15 endpoint rows](../reports/main/endpoints.csv) and computes the residual rates and paired intervals with the standard library. It requires neither model weights nor the original logs. It cannot validate individual completions.
+
+The hashes and tags above identify the original research environment. This public snapshot omits the raw replay archive and anonymizes machine identifiers. The local bundle instructions below apply only to holders of that archive.
+
 ## Read the measured artifacts
 
 - The [main report](../reports/main/REPORT.md) and [machine-readable results](../reports/main/summary.json) contain the paired estimates, intervals, Holm and TOST readouts, integrity checks, sensitivities, and figures.
