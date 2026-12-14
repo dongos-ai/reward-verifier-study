@@ -77,7 +77,7 @@ Honor the ESCI host-memory window through 13:35 Eastern or earlier explicit rele
 after source review, exact dry validation and actual shared-machine admission. The main grid
 and scientific interpretation remain gated by the actual d2 outcome.
 
-[Verified pilot checkpoint](../dist/frontier-validation-checkpoint-20261117/README.md) contains the
+The original offline pilot checkpoint contains the
 exact source snapshots, completed evidence and a CPU replay of Gate 2a.
 
 ## Historical dispatch — Gate 2b passed; first trained-adapter result

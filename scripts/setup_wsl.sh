@@ -147,7 +147,7 @@ Update the NVIDIA driver (Windows >= $NEED_WINDOWS_DRIVER under WSL2), run 'wsl 
     # Older drivers print "Driver Version: ... CUDA Version: X.Y"; newer ones (616.92 under WSL2, nvidia-smi
     # 615.71.08) label the same two fields "KMD Version: ... CUDA UMD Version: X.Y".
     cuda="$(sed -n 's/.*CUDA \(UMD \)\{0,1\}Version: *\([0-9][0-9]*\.[0-9][0-9]*\).*/\2/p' <<<"$out" | head -n1)"
-    driver="$(sed -n 's/.*\(Driver\|KMD\) Version: *\([0-9][0-9.]*\).*/\2/p' <<<"$out" | head -n1)"
+    driver="$(sed -En 's/.*(Driver|KMD) Version: *([0-9][0-9.]*).*/\2/p' <<<"$out" | head -n1)"
     [[ -n "$cuda" ]] || die "could not read 'CUDA Version' (or 'CUDA UMD Version') from nvidia-smi output:
 $out"
     info "driver ${driver:-?}, supports CUDA <= $cuda; $LOCK_REL needs CUDA $NEED_CUDA"
