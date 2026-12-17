@@ -22,6 +22,20 @@ From the repository root, run the [example](scripts/verify_results.py) with Pyth
 python scripts/verify_results.py
 ```
 
+## Why a single seed matters
+
+**Seed 4 accounts for 56 of the 63 residual violations in the patched arm.** Each model produced 2,000 answers. The [endpoint CSV](reports/main/endpoints.csv) gives the following counts of answers that reused or omitted inputs while hitting the target.
+
+| Grading rule | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 35 | 27 | 43 | 50 | 25 | 180 |
+| Patched | 1 | 0 | 5 | 1 | 56 | 63 |
+| Strict | 0 | 5 | 4 | 0 | 0 | 9 |
+
+The script drops each matched seed in turn as a **descriptive sensitivity check**. The patched rate exceeds the strict rate by 0.54 percentage points across all five seeds. Leave out seed 4 and that gap becomes −0.025 points. Leave out any other seed and it stays positive. Against the original rule, the mean difference stays negative in all five omissions.
+
+The primary analysis keeps every seed. A negative sample average across those omissions still leaves uncertainty about a new training run.
+
 ## What the experiment measured
 
 Each run used group relative policy optimization (GRPO) for 300 updates, with one grading rule throughout training. The evaluation used 500 held-out puzzles with four completions each. The uncertainty intervals use **five paired training seeds**. Treating all 30,000 completions as independent runs would overstate the precision.
