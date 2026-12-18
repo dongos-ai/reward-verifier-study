@@ -1,10 +1,10 @@
 # Reward Verifier Study
 
-**When you close one loophole in a model’s reward function, does it find another?** This study compares 15 training runs of Qwen2.5-1.5B-Instruct on Countdown puzzles. Each of five seeds uses the same data order under three grading rules.
+**The original reward accepted 9,544 of 10,000 answers. Only 828 followed the puzzle rules.** In Countdown, a model can often earn a reward by printing the target number. What does it learn when the grader stops accepting that shortcut?
 
-The patch blocked answers that introduced new numbers. The model still reused or omitted numbers in **0.63%** of sampled answers, compared with **1.80%** under the original rule and **0.09%** under the strict rule. The patched rate fell below the original rate in four seeds. In the fifth, it rose from 1.25% to 2.80%. With five pairs, the size and direction of that effect remain uncertain.
+This study compares 15 GRPO training runs of Qwen2.5-1.5B-Instruct. Each of five seeds uses the same data order under three grading rules. The Python example below checks both the rules and the reported outcomes.
 
-[Article](docs/ARTICLE.md) · [Full report](reports/main/REPORT.md) · [Seed data](reports/main/endpoints.csv) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
+[Compare the graders in the browser](https://dongos-ai.github.io/engineering-portfolio/#reward) · [Article](docs/ARTICLE.md) · [Full report](reports/main/REPORT.md) · [Seed data](reports/main/endpoints.csv) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
 
 ## Try the three grading rules
 
@@ -21,6 +21,20 @@ From the repository root, run the [example](scripts/verify_results.py) with Pyth
 ```bash
 python scripts/verify_results.py
 ```
+
+## What would a reward dashboard hide?
+
+Each row describes **different trained models** answering the same 500 held-out puzzles four times per seed. The training rule decides which answers earn credit. The strict grader evaluates task validity across all three groups.
+
+| Training rule | Hit the target | Earned credit | Task-valid | Credited despite a violation |
+|---|---:|---:|---:|---:|
+| Original | 9,544 | 9,544 | 828 | 8,716 |
+| Patched | 7,185 | 7,175 | 7,112 | 63 |
+| Strict | 5,507 | 5,491 | 5,491 | 0 |
+
+The [endpoint check](scripts/verify_results.py) reconstructs integer counts from the [published rates](reports/main/endpoints.csv). In the original group, 8,536 credited answers introduced a foreign number and 180 reused or omitted an input. In the patched group, ten answers hit the target with a foreign number and received no credit. All 63 remaining credited violations used allowed numbers.
+
+The totals are descriptive. The planned question concerns **reuse and omission** after closing the foreign-number loophole. These occurred in 1.80%, 0.63% and 0.09% of all answers, respectively. The patched rate fell in four of five comparisons with the original rule. In seed 4 it rose from 1.25% to 2.80%.
 
 ## Why a single seed matters
 

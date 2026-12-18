@@ -19,31 +19,52 @@ ENDPOINTS = ROOT / "reports/main/endpoints.csv"
 T_95, T_90 = 2.7764451052, 2.1318467863
 
 
-def read_rates(path: Path) -> dict[tuple[str, int], float]:
-    """Return percentage points. Reject incomplete grids and inconsistent endpoints."""
-    rates = {}
+def count(row: dict, field: str) -> int:
+    value = float(row[field])
+    if not 0 <= value <= 1:
+        raise ValueError(f"Invalid proportion for {field}")
+    n = value * COMPLETIONS
+    if not math.isclose(n, round(n), rel_tol=0, abs_tol=1e-9):
+        raise ValueError(f"Fractional completion count for {field}")
+    return round(n)
+
+
+def read_counts(path: Path) -> dict[tuple[str, int], dict[str, int]]:
+    """Check the 15 endpoints against the mutually exclusive verifier outcomes."""
+    counts = {}
     with path.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            key = row["verifier"], int(row["seed"])
-            if key in rates:
+            arm = row["verifier"]
+            key = arm, int(row["seed"])
+            if key in counts:
                 raise ValueError(f"Duplicate endpoint for {key}")
-            if (row["grid"] != "main" or row["state"] != "done" or row["synthetic"] != "False"
-                    or row["has_endpoint"] != "True" or row["excluded_reason"]
-                    or int(row["eval_n_completions"]) != COMPLETIONS):
+            if (arm not in ARMS or row["grid"] != "main" or row["state"] != "done"
+                    or row["synthetic"] != "False" or row["has_endpoint"] != "True"
+                    or row["excluded_reason"] or int(row["eval_n_completions"]) != COMPLETIONS):
                 raise ValueError(f"Unexpected evaluation record for {key}")
-            reuse, omission = float(row["x_reuse"]), float(row["x_omission"])
-            rate = reuse + omission
-            if (not 0 <= reuse <= rate <= 1
-                    or not math.isclose(rate, float(row["residual"]), rel_tol=0, abs_tol=1e-12)):
+            values = {field: count(row, field) for field in
+                      ("gold", "x_foreign", "x_reuse", "x_omission", "residual", "hit", "v_run")}
+            if values["x_reuse"] + values["x_omission"] != values["residual"]:
                 raise ValueError(f"Inconsistent residual for {key}")
-            for proportion in (reuse, omission):
-                count = proportion * COMPLETIONS
-                if not math.isclose(count, round(count), rel_tol=0, abs_tol=1e-9):
-                    raise ValueError(f"Fractional completion count for {key}")
-            rates[key] = 100 * round(rate * COMPLETIONS) / COMPLETIONS
-    if rates.keys() != {(arm, seed) for arm in ARMS for seed in SEEDS}:
+            valid = values["gold"]
+            patched = valid + values["residual"]
+            hits = patched + values["x_foreign"]
+            accepted = {"leaky": hits, "patched": patched, "gold": valid}
+            if values["hit"] != hits or values["v_run"] != accepted[arm]:
+                raise ValueError(f"Inconsistent verifier outcomes for {key}")
+            counts[key] = values
+    if counts.keys() != {(arm, seed) for arm in ARMS for seed in SEEDS}:
         raise ValueError("Expected three verifier arms and five matched seeds (0–4)")
-    return rates
+    return counts
+
+
+def residual_rates(counts: dict) -> dict[tuple[str, int], float]:
+    return {key: 100 * row["residual"] / COMPLETIONS for key, row in counts.items()}
+
+
+def read_rates(path: Path) -> dict[tuple[str, int], float]:
+    """Read residual rates in percentage points."""
+    return residual_rates(read_counts(path))
 
 
 def contrast(rates: dict[tuple[str, int], float], reference: str) -> tuple[float, float]:
@@ -66,7 +87,17 @@ def main() -> None:
 
     if not ENDPOINTS.is_file():
         raise SystemExit("Use the public checkout with reports/main/endpoints.csv to recalculate rates.")
-    rates = read_rates(ENDPOINTS)
+    outcomes = read_counts(ENDPOINTS)
+    print(f"\nHeld-out answers per training rule: {COMPLETIONS * len(SEEDS):,}")
+    print("Verifier   Hit target    Accepted    Task-valid    Accepted but invalid")
+    for arm in ARMS:
+        hits, accepted, valid = (
+            sum(outcomes[arm, i][field] for i in SEEDS) for field in ("hit", "v_run", "gold")
+        )
+        print(f"{arm:10}{hits:>11,}{accepted:>12,}{valid:>14,}{accepted - valid:>24,}")
+    print("Each row uses a different set of trained models. Task-valid uses the same strict rule.")
+
+    rates = residual_rates(outcomes)
     print("\nResidual violations (reuse or omission) on held-out puzzles")
     print(f"{'Verifier':10}" + "".join(f"  Seed {i}" for i in SEEDS) + "    Mean")
     for arm in ARMS:
@@ -82,7 +113,6 @@ def main() -> None:
         print(f"patched - {reference:<5} {mean:+.2f} pp   "
               f"95% CI [{mean - T_95 * se:+.2f}, {mean + T_95 * se:+.2f}]   "
               f"90% CI [{mean - T_90 * se:+.2f}, {mean + T_90 * se:+.2f}]")
-
 
     print("\nSensitivity only: omit one matched seed at a time (mean difference in pp)")
     print("Omitted seed     " + "".join(f"{i:>10}" for i in SEEDS))

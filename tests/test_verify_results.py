@@ -19,7 +19,8 @@ def grid():
     return [
         dict(grid="main", state="done", synthetic="False", has_endpoint="True", excluded_reason="",
              eval_n_completions="2000", verifier=arm, seed=seed, x_reuse=0.01 * seed,
-             x_omission=0.01 * i, residual=0.01 * (seed + i))
+             x_omission=0.01 * i, residual=0.01 * (seed + i), x_foreign=0.2, gold=0.3,
+             hit=0.5 + 0.01 * (seed + i), v_run=(0.5 + 0.01 * seed, 0.31 + 0.01 * seed, 0.3)[i])
         for i, arm in enumerate(demo.ARMS) for seed in demo.SEEDS
     ]
 
@@ -67,6 +68,9 @@ def test_example_without_site_packages(tmp_path):
     assert "2+3+5 accept accept accept" in normalized
     if demo.ENDPOINTS.is_file():
         assert result.returncode == 0, result.stderr
+        assert "leaky 9,544 9,544 828 8,716" in normalized
+        assert "patched 7,185 7,175 7,112 63" in normalized
+        assert "gold 5,507 5,491 5,491 0" in normalized
         assert "Patched violations by seed: [1, 0, 5, 1, 56] (63 total" in normalized
         assert "patched - gold +0.6625 +0.7375 +0.6625 +0.6625 -0.0250" in normalized
         assert "patched - leaky -1.0375 -1.1250 -0.9875 -0.8500 -1.8500" in normalized
@@ -84,3 +88,13 @@ def test_sensitivity_removes_the_same_seed_from_both_arms():
     rates["gold", 3] = 2.0
     assert demo.leave_one_out(rates, "gold") == pytest.approx([-0.5, 0.5, 0.5, 1.0, 0.5])
     assert demo.contrast(rates, "gold")[0] == pytest.approx(0.4)
+
+
+@pytest.mark.parametrize("field", ["hit", "gold", "v_run", "x_foreign"])
+@pytest.mark.parametrize("arm", demo.ARMS)
+def test_rejects_contradictory_awards(tmp_path, field, arm):
+    rows = grid()
+    row = next(item for item in rows if item["verifier"] == arm)
+    row[field] += 1 / demo.COMPLETIONS
+    with pytest.raises(ValueError, match="verifier outcomes"):
+        demo.read_counts(write_grid(tmp_path / "endpoints.csv", rows))
